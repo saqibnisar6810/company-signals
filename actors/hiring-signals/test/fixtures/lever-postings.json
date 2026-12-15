@@ -1,0 +1,24 @@
+[
+  {
+    "id": "aaaa-1111",
+    "text": "Data Engineer",
+    "hostedUrl": "https://jobs.lever.co/beta/aaaa-1111",
+    "applyUrl": "https://jobs.lever.co/beta/aaaa-1111/apply",
+    "createdAt": 1797120000000,
+    "workplaceType": "hybrid",
+    "country": "DE",
+    "categories": { "commitment": "Full-time", "department": "Engineering", "team": "Data", "location": "Berlin", "allLocations": ["Berlin", "Munich"] },
+    "salaryRange": { "min": 70000, "max": 90000, "currency": "EUR", "interval": "per-year-salary" },
+    "descriptionPlain": "Own our pipelines.",
+    "additionalPlain": "Apply via the form."
+  },
+  {
+    "id": "bbbb-2222",
+    "text": "Support Specialist",
+    "hostedUrl": "https://jobs.lever.co/beta/bbbb-2222",
+    "createdAt": 1796515200000,
+    "workplaceType": "remote",
+    "categories": { "commitment": "Part-time", "department": "Customer", "team": "Support", "location": "Remote - Europe" },
+    "descriptionPlain": "Help customers."
+  }
+]

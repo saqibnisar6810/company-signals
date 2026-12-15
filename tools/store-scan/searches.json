@@ -1,0 +1,9 @@
+{
+  "_note": "One entry per planned tool. The scan searches the public Apify Store for each term and keeps the top results.",
+  "tools": [
+    { "tool": "hiring-signals", "terms": ["greenhouse jobs", "lever jobs", "ashby jobs", "job postings company", "hiring signals"], "outsideChannel": true },
+    { "tool": "funding-signals", "terms": ["sec form d", "edgar form d", "startup funding", "sec edgar"], "outsideChannel": true },
+    { "tool": "contract-winners", "terms": ["usaspending", "federal contracts", "government contracts", "sam.gov"], "outsideChannel": true },
+    { "tool": "uk-new-companies", "terms": ["companies house", "uk companies"], "outsideChannel": false }
+  ]
+}

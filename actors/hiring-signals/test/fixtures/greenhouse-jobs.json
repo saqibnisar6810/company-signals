@@ -1,0 +1,30 @@
+{
+  "jobs": [
+    {
+      "id": 7001,
+      "internal_job_id": 501,
+      "title": "Senior Backend Engineer",
+      "updated_at": "2026-12-10T09:00:00-05:00",
+      "first_published": "2026-12-08T09:00:00-05:00",
+      "requisition_id": "ENG-1",
+      "location": { "name": "Remote, US" },
+      "absolute_url": "https://acme.com/careers/jobs/7001?gh_jid=7001",
+      "metadata": [ { "id": 1, "name": "Salary Range", "value": "$170,000 - $210,000", "value_type": "short_text" } ],
+      "departments": [ { "id": 11, "name": "Engineering" } ],
+      "offices": [ { "id": 21, "name": "Remote", "location": "Remote, US" } ],
+      "content": "&lt;p&gt;Build APIs. Questions? Email recruiting.lead@acme.com or call +1 415 555 0199.&lt;/p&gt;"
+    },
+    {
+      "id": 7002,
+      "title": "Account Executive, EMEA",
+      "updated_at": "2026-10-01T09:00:00Z",
+      "location": { "name": "London" },
+      "absolute_url": "https://acme.com/careers/jobs/7002?gh_jid=7002",
+      "metadata": null,
+      "departments": [ { "id": 12, "name": "Sales" } ],
+      "offices": [ { "id": 22, "name": "London", "location": "London, UK" } ],
+      "content": "&lt;p&gt;Sell things.&lt;/p&gt;"
+    }
+  ],
+  "meta": { "total": 2 }
+}

@@ -1,0 +1,14 @@
+{
+  "_note": "Daily test runs. Each runs the published tool on a small real input and checks it returns valid records. Boards used here are large public companies that keep job boards open; swap one out if it closes its board.",
+  "minPublicSuccessRate": 0.95,
+  "checks": [
+    {
+      "actor": "hiring-signals",
+      "input": {
+        "companies": ["https://boards.greenhouse.io/gitlab", "https://jobs.lever.co/plaid", "https://jobs.ashbyhq.com/ramp"],
+        "maxPostingsPerCompany": 3
+      },
+      "minItems": 3
+    }
+  ]
+}

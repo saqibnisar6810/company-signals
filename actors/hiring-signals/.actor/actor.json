@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "hiring-signals",
+  "title": "Hiring Signals by Company (Greenhouse, Lever, Ashby)",
+  "description": "Track who is hiring, for what, and where. Give company job board links or names; get clean job postings and per-company hiring summaries from public Greenhouse, Lever and Ashby job boards. Only-new mode for daily alerts to Sheets, Slack or n8n.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "dockerfile": "./Dockerfile"
+}

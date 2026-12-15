@@ -1,0 +1,39 @@
+name: deploy
+# Pushes each tool to Apify after tests pass on main. Publishing a tool in the Store
+# and setting its price stay manual steps in the Apify Console.
+on:
+  workflow_dispatch:
+    inputs:
+      tools:
+        description: Tool folder names to deploy, space separated (empty = all)
+        required: false
+  push:
+    branches: [main]
+    paths: ['actors/**', 'packages/**']
+permissions:
+  contents: read
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: node tools/deploy/stage.mjs ${{ github.event.inputs.tools }}
+      - name: Push to Apify
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN secret is not set"; exit 1; fi
+          npm install -g apify-cli@1.15.0
+          apify login --token "$APIFY_TOKEN"
+          for dir in .deploy/*/; do
+            echo "Pushing $dir"
+            (cd "$dir" && apify push --force)
+          done

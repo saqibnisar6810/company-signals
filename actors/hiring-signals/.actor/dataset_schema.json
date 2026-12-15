@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "postings": {
+      "title": "Job postings",
+      "transformation": {
+        "fields": ["company.name", "company.domain", "title", "details.department", "details.location", "details.remote", "details.compensation", "eventDate", "isNew", "url"],
+        "flatten": ["company", "details"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company.name": { "label": "Company" },
+          "company.domain": { "label": "Domain" },
+          "title": { "label": "Role" },
+          "details.department": { "label": "Department" },
+          "details.location": { "label": "Location" },
+          "details.remote": { "label": "Remote", "format": "boolean" },
+          "details.compensation": { "label": "Pay" },
+          "eventDate": { "label": "Posted", "format": "date" },
+          "isNew": { "label": "New", "format": "boolean" },
+          "url": { "label": "Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

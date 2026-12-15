@@ -1,0 +1,41 @@
+name: health
+# Daily at 06:00 Pakistan time (01:00 UTC). Opens or updates a "broken" issue when a tool fails,
+# which the daily fix routine picks up.
+on:
+  schedule: [{ cron: '0 1 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - id: check
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_USERNAME: ${{ vars.APIFY_USERNAME }}
+        run: pnpm run health
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: health-report, path: tools/health/reports/ }
+      - name: Open or update the broken issue
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create broken --color B60205 --force >/dev/null
+          report=$(ls -t tools/health/reports/health-*.md | head -1)
+          existing=$(gh issue list --label broken --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$report"
+          else
+            gh issue create --title "Health check failed $(date -u +%F)" --label broken --body-file "$report"
+          fi
+          exit 1

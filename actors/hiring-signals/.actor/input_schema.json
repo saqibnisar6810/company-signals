@@ -1,0 +1,88 @@
+{
+  "title": "Hiring Signals input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Companies",
+      "type": "array",
+      "description": "Job board links (boards.greenhouse.io/acme, jobs.lever.co/acme, jobs.ashbyhq.com/acme), or \"greenhouse:acme\", or just a board name like \"acme\" and the tool tries all three.",
+      "editor": "stringList",
+      "prefill": ["https://boards.greenhouse.io/gitlab", "https://jobs.lever.co/plaid", "https://jobs.ashbyhq.com/ramp"]
+    },
+    "keywords": {
+      "title": "Job title keywords",
+      "type": "array",
+      "description": "Keep postings whose title contains any of these words. Leave empty for all.",
+      "editor": "stringList",
+      "default": []
+    },
+    "departments": {
+      "title": "Departments or teams",
+      "type": "array",
+      "description": "Keep postings whose department or team contains any of these, e.g. Engineering, Sales.",
+      "editor": "stringList",
+      "default": []
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "Keep postings in a location containing any of these, e.g. London, Remote, Germany.",
+      "editor": "stringList",
+      "default": []
+    },
+    "remoteOnly": {
+      "title": "Remote only",
+      "type": "boolean",
+      "description": "Keep only postings the board marks as remote.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted within (days)",
+      "type": "integer",
+      "description": "Keep postings published in the last N days. 0 means any date.",
+      "minimum": 0,
+      "maximum": 3650,
+      "default": 0
+    },
+    "output": {
+      "title": "What to return",
+      "type": "string",
+      "description": "Job postings, one summary row per company (open roles, new roles, top teams and locations), or both.",
+      "editor": "select",
+      "enum": ["postings", "summaries", "both"],
+      "enumTitles": ["Job postings", "Company summaries", "Both"],
+      "default": "postings"
+    },
+    "onlyNew": {
+      "title": "Only new since last run",
+      "type": "boolean",
+      "description": "Return only postings this tool has not returned before for the same state key. Use with a schedule for daily alerts.",
+      "default": false,
+      "sectionCaption": "Alerts"
+    },
+    "stateKey": {
+      "title": "State key",
+      "type": "string",
+      "description": "A name for this watchlist, so two schedules do not share memory. Letters, numbers, dots, dashes, underscores.",
+      "editor": "textfield",
+      "default": "default"
+    },
+    "includeDescription": {
+      "title": "Include job description",
+      "type": "boolean",
+      "description": "Add the plain-text description (contact details removed). Makes results larger.",
+      "default": false,
+      "sectionCaption": "Advanced"
+    },
+    "maxPostingsPerCompany": {
+      "title": "Max postings per company",
+      "type": "integer",
+      "description": "Newest first. 0 means no limit.",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0
+    }
+  },
+  "required": ["companies"]
+}
