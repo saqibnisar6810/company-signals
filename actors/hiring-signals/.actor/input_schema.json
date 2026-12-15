@@ -8,7 +8,7 @@
       "type": "array",
       "description": "Job board links (boards.greenhouse.io/acme, jobs.lever.co/acme, jobs.ashbyhq.com/acme), or \"greenhouse:acme\", or just a board name like \"acme\" and the tool tries all three.",
       "editor": "stringList",
-      "prefill": ["https://boards.greenhouse.io/gitlab", "https://jobs.lever.co/plaid", "https://jobs.ashbyhq.com/ramp"]
+      "prefill": ["https://boards.greenhouse.io/gitlab", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/ramp"]
     },
     "keywords": {
       "title": "Job title keywords",

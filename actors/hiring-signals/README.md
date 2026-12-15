@@ -15,7 +15,7 @@ Use it for sales prospecting ("companies hiring their first data engineer"), rec
 
 | Field | What it does |
 |---|---|
-| Companies | Job board links like `https://boards.greenhouse.io/gitlab`, `https://jobs.lever.co/plaid`, `https://jobs.ashbyhq.com/ramp`, or `greenhouse:gitlab`, or just a board name like `gitlab` (the tool tries all three boards). |
+| Companies | Job board links like `https://boards.greenhouse.io/gitlab`, `https://jobs.lever.co/palantir`, `https://jobs.ashbyhq.com/ramp`, or `greenhouse:gitlab`, or just a board name like `gitlab` (the tool tries all three boards). |
 | Job title keywords | Keep roles whose title contains any of these words. |
 | Departments or teams | Keep roles in matching departments or teams. |
 | Locations | Keep roles in matching locations, e.g. `London`, `Remote`. |
@@ -30,7 +30,7 @@ Example:
 
 ```json
 {
-  "companies": ["https://boards.greenhouse.io/gitlab", "plaid", "ashby:ramp"],
+  "companies": ["https://boards.greenhouse.io/gitlab", "palantir", "ashby:ramp"],
   "keywords": ["engineer", "data"],
   "postedWithinDays": 14,
   "output": "both",

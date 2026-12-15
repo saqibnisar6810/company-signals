@@ -5,7 +5,7 @@
     {
       "actor": "hiring-signals",
       "input": {
-        "companies": ["https://boards.greenhouse.io/gitlab", "https://jobs.lever.co/plaid", "https://jobs.ashbyhq.com/ramp"],
+        "companies": ["https://boards.greenhouse.io/gitlab", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/ramp"],
         "maxPostingsPerCompany": 3
       },
       "minItems": 3

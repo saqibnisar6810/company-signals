@@ -34,16 +34,18 @@ for (const c of cfg.checks) {
     for (let i = 0; i < 5 && ['READY', 'RUNNING'].includes(run.status); i++) {
       run = await api<Run>(`/actor-runs/${run.id}?waitForFinish=60`);
     }
+    // The dataset's itemCount can lag a few seconds behind a finished run, so count the items we can read too.
     const ds = await api<{ itemCount: number }>(`/datasets/${run.defaultDatasetId}`);
     const sampleRes = await fetch(`${API}/datasets/${run.defaultDatasetId}/items?limit=20&clean=true`, { headers: auth });
     const sample = sampleRes.ok ? ((await sampleRes.json()) as unknown[]) : [];
+    const itemCount = Math.max(ds.itemCount ?? 0, sample.length);
     const act = await api<{ stats?: { publicActorRunStats30Days?: Record<string, number> } }>(`/acts/${actorId}`);
     results.push(
       evaluate({
         actor: c.actor,
         runStatus: run.status,
         runUrl: `https://console.apify.com/actors/runs/${run.id}`,
-        itemCount: ds.itemCount,
+        itemCount,
         sample,
         minItems: c.minItems,
         publicStats: act.stats?.publicActorRunStats30Days ?? null,
