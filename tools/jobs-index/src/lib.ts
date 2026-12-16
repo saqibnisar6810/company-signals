@@ -14,24 +14,6 @@ export function boardFromSeed(s: string): BoardRef | null {
   return { ats: kind as Ats, slug: kind === 'ashby' ? slug : slug.toLowerCase() };
 }
 
-/** Reads Common Crawl index lines ({"url": ...} per line) and returns the distinct boards. */
-export function boardsFromCdx(text: string): BoardRef[] {
-  const out = new Map<string, BoardRef>();
-  for (const line of text.split('\n')) {
-    if (!line.trim()) continue;
-    let url: unknown;
-    try {
-      url = (JSON.parse(line) as { url?: unknown }).url;
-    } catch {
-      continue;
-    }
-    if (typeof url !== 'string') continue;
-    const b = boardFromUrl(url);
-    if (b) out.set(companyKey(b.ats, b.slug), b);
-  }
-  return [...out.values()];
-}
-
 /** Boards found that the list does not have yet. */
 export function newCandidates(found: Iterable<BoardRef>, companies: IndexCompany[]): BoardRef[] {
   const known = new Set(companies.map((c) => companyKey(c.ats, c.slug)));

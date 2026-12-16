@@ -25,7 +25,7 @@ import { ApifyStore } from './apify.js';
 import {
   afterCheck,
   boardFromSeed,
-  boardsFromCdx,
+  boardFromUrl,
   countByAts,
   dueForRefresh,
   newCandidates,
@@ -66,13 +66,21 @@ async function discover(): Promise<void> {
     const b = boardFromSeed(s);
     if (b) found.push(b);
   }
-  found.push(...(await fromCommonCrawl()));
+  found.push(...fromCommonCrawl());
   const candidates = newCandidates(found, companies).slice(0, env('MAX_NEW', 30_000));
   console.log(`Boards found: ${found.length}; new to check: ${candidates.length}`);
 
   let added = 0;
   let failed = 0;
+  let skipped = 0;
+  const deadline = started + env('DISCOVER_BUDGET_MIN', 150) * 60_000;
   await mapPool(interleave(candidates), env('CONCURRENCY', 24), async (b, i) => {
+    // Out of time: leave the rest for next week's run rather than lose everything to a timeout.
+    if (Date.now() > deadline) {
+      skipped++;
+      return;
+    }
+    if (i > 0 && i % 5000 === 0) await writeGz(COMPANIES_KEY, companies);
     try {
       const res = await readBoard(b);
       if (res) {
@@ -86,42 +94,24 @@ async function discover(): Promise<void> {
   });
   await writeGz(COMPANIES_KEY, companies);
   const byAts = countByAts(companies);
-  const line = `Discovery: ${found.length} boards found, ${candidates.length} new checked, ${added} added, ${failed} failed. Now ${companies.length} boards (Greenhouse ${byAts.greenhouse}, Lever ${byAts.lever}, Ashby ${byAts.ashby}).`;
+  const line = `Discovery: ${found.length} boards found, ${candidates.length} new checked, ${added} added, ${failed} failed, ${skipped} left for next time. Now ${companies.length} boards (Greenhouse ${byAts.greenhouse}, Lever ${byAts.lever}, Ashby ${byAts.ashby}).`;
   console.log(line);
   summary(`## Discovery ${today}\n\n${line}\n`);
 }
 
-async function fromCommonCrawl(): Promise<BoardRef[]> {
-  const cc = new HttpClient({ userAgent: UA, minIntervalMs: 1_500, retries: 6, backoffMs: 5_000, timeoutMs: 180_000 });
-  const colls = (await cc.getJson<Array<{ id: string; 'cdx-api': string }>>('https://index.commoncrawl.org/collinfo.json')) ?? [];
-  const use = colls.slice(0, env('CC_COLLECTIONS', 1));
-  const patterns = ['boards.greenhouse.io/*', 'job-boards.greenhouse.io/*', 'jobs.lever.co/*', 'jobs.eu.lever.co/*', 'jobs.ashbyhq.com/*'];
-  const maxPages = env('CC_MAX_PAGES', 150);
-  const out = new Map<string, BoardRef>();
-  for (const c of use) {
-    for (const p of patterns) {
-      const base = `${c['cdx-api']}?url=${encodeURIComponent(p)}&output=json&fl=url&filter=status:200`;
-      let pages = 0;
-      try {
-        pages = (await cc.getJson<{ pages: number }>(`${base}&showNumPages=true`))?.pages ?? 0;
-      } catch (e) {
-        console.log(`${c.id} ${p}: could not count pages (${(e as Error).message.slice(0, 120)})`);
-        continue;
-      }
-      const before = out.size;
-      let ok = 0;
-      for (let page = 0; page < Math.min(pages, maxPages); page++) {
-        try {
-          const text = await cc.getText(`${base}&page=${page}`);
-          if (text) for (const b of boardsFromCdx(text)) out.set(companyKey(b.ats, b.slug), b);
-          ok++;
-        } catch (e) {
-          console.log(`${c.id} ${p} page ${page}: ${(e as Error).message.slice(0, 120)}`);
-        }
-      }
-      console.log(`${c.id} ${p}: ${ok}/${pages} pages read${pages > maxPages ? ` (capped at ${maxPages})` : ''}, ${out.size - before} new boards`);
-    }
+/** Board links found in Common Crawl by cc_boards.py, one per line, from the file in CC_BOARDS_FILE. */
+function fromCommonCrawl(): BoardRef[] {
+  const file = process.env.CC_BOARDS_FILE;
+  if (!file) {
+    console.log('CC_BOARDS_FILE not set: using seeds only');
+    return [];
   }
+  const out = new Map<string, BoardRef>();
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    const b = line.trim() ? boardFromUrl(line.trim()) : null;
+    if (b) out.set(companyKey(b.ats, b.slug), b);
+  }
+  console.log(`Common Crawl: ${out.size} distinct boards`);
   return [...out.values()];
 }
 

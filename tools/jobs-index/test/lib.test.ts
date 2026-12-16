@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildParts, gunzipJson, gzipJson, partsFor, postedDay, type IndexCompany, type IndexJob, type IndexMeta } from '@company-signals/ats';
-import { afterCheck, boardFromSeed, boardFromUrl, boardsFromCdx, dueForRefresh, newCandidates } from '../src/lib.js';
+import { afterCheck, boardFromSeed, boardFromUrl, dueForRefresh, newCandidates } from '../src/lib.js';
 
 describe('boardFromUrl', () => {
   it('reads Greenhouse, Lever and Ashby links', () => {
@@ -19,21 +19,6 @@ describe('boardFromUrl', () => {
     expect(boardFromUrl('https://example.com/acme')).toBeNull();
     expect(boardFromUrl('not a url')).toBeNull();
   });
-});
-
-it('reads Common Crawl index lines and keeps distinct boards', () => {
-  const text = [
-    '{"url": "https://boards.greenhouse.io/acme/jobs/1"}',
-    '{"url": "https://boards.greenhouse.io/acme/jobs/2"}',
-    '{"url": "https://job-boards.greenhouse.io/ACME"}',
-    '{"url": "https://jobs.lever.co/beta"}',
-    'garbage',
-    '',
-  ].join('\n');
-  expect(boardsFromCdx(text)).toEqual([
-    { ats: 'greenhouse', slug: 'acme' },
-    { ats: 'lever', slug: 'beta', region: 'global' },
-  ]);
 });
 
 it('reads seeds', () => {

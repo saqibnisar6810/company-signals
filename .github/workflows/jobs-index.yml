@@ -29,11 +29,20 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @company-signals/core run build && pnpm --filter @company-signals/ats run build
+      - name: Find company boards in Common Crawl
+        id: cc
+        if: github.event.schedule == '0 21 * * 0' || github.event.inputs.mode == 'discover'
+        continue-on-error: true
+        timeout-minutes: 60
+        run: |
+          python3 -m pip install --quiet 'duckdb>=1.1,<2'
+          python3 tools/jobs-index/cc_boards.py ${{ github.event.inputs.cc_collections || '1' }} > "$RUNNER_TEMP/boards.txt"
+          echo "Board links found: $(wc -l < "$RUNNER_TEMP/boards.txt")" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Discover new company boards
         if: github.event.schedule == '0 21 * * 0' || github.event.inputs.mode == 'discover'
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          CC_COLLECTIONS: ${{ github.event.inputs.cc_collections || '1' }}
+          CC_BOARDS_FILE: ${{ steps.cc.outcome == 'success' && format('{0}/boards.txt', runner.temp) || '' }}
         run: pnpm --filter @company-signals/jobs-index run discover
       - name: Refresh the jobs index
         env:
