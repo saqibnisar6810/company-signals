@@ -32,9 +32,9 @@ def get(url: str) -> bytes:
         return r.read()
 
 
-def crawls(n: int) -> list[str]:
+def crawls() -> list[str]:
     infos = json.loads(get("https://index.commoncrawl.org/collinfo.json"))
-    return [c["id"] for c in infos[:n]]
+    return [c["id"] for c in infos]
 
 
 def files(crawl: str) -> list[str]:
@@ -49,10 +49,18 @@ def main() -> None:
     con.execute("SET http_retries = 8; SET http_retry_wait_ms = 2000; SET http_timeout = 120000;")
     where = " OR ".join(f"(url_surtkey >= '{h}' AND url_surtkey < '{h[:-1]}0')" for h in HOSTS)
     seen: set[str] = set()
-    for crawl in crawls(n):
-        paths = files(crawl)
+    done = 0
+    for crawl in crawls():
+        if done >= n:
+            break
+        try:
+            paths = files(crawl)
+        except Exception as e:  # some crawls have no columnar index; S3 answers 403 for a missing file
+            print(f"{crawl}: skipped ({e})", file=sys.stderr)
+            continue
         print(f"{crawl}: {len(paths)} index files", file=sys.stderr)
-        rows = con.execute(
+        try:
+            rows = con.execute(
             f"""
             SELECT DISTINCT url_host_name,
                    split_part(url_path, '/', 2) AS seg,
@@ -61,16 +69,18 @@ def main() -> None:
             WHERE {where}
             """,
             [paths],
-        ).fetchall()
+            ).fetchall()
+        except Exception as e:
+            print(f"{crawl}: query failed ({e})", file=sys.stderr)
+            continue
         before = len(seen)
         for host, seg, for_param in rows:
-            if seg == "embed" and for_param:
-                seen.add(f"https://{host}/embed/job_board?for={for_param}")
-            elif seg:
-                seen.add(f"https://{host}/{seg}")
+            link = f"https://{host}/embed/job_board?for={for_param}" if seg == "embed" and for_param else f"https://{host}/{seg}" if seg else None
+            if link and link not in seen:
+                seen.add(link)
+                print(link, flush=True)  # written as we go, so a later failure keeps what was found
+        done += 1
         print(f"{crawl}: {len(rows)} rows, {len(seen) - before} new board links", file=sys.stderr)
-    for link in sorted(seen):
-        print(link)
 
 
 if __name__ == "__main__":
