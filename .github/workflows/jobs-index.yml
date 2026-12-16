@@ -15,6 +15,9 @@ on:
       cc_collections:
         description: Common Crawl collections to read when discovering (newest first)
         default: '1'
+      cc_skip:
+        description: Readable collections to pass over first (empty = rotate by week)
+        default: ''
 permissions:
   contents: read
 concurrency: { group: jobs-index, cancel-in-progress: false }
@@ -36,7 +39,10 @@ jobs:
         timeout-minutes: 60
         run: |
           python3 -m pip install --quiet 'duckdb>=1.1,<2'
-          python3 tools/jobs-index/cc_boards.py ${{ github.event.inputs.cc_collections || '1' }} > "$RUNNER_TEMP/boards.txt"
+          # Weekly runs rotate through the 4 newest crawls, since a new one comes out about monthly.
+          skip=${{ github.event.inputs.cc_skip || '' }}
+          [ -z "$skip" ] && skip=$(( 10#$(date -u +%V) % 4 ))
+          python3 tools/jobs-index/cc_boards.py ${{ github.event.inputs.cc_collections || '1' }} "$skip" > "$RUNNER_TEMP/boards.txt"
           echo "Board links found: $(wc -l < "$RUNNER_TEMP/boards.txt")" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Discover new company boards
         if: github.event.schedule == '0 21 * * 0' || github.event.inputs.mode == 'discover'

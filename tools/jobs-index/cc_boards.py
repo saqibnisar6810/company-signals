@@ -5,7 +5,8 @@ The index is sorted by SURT key, so a key-range filter lets DuckDB fetch only th
 groups that hold the job board hosts, instead of the whole crawl. Redirects count too:
 boards.greenhouse.io now redirects to job-boards.greenhouse.io, but the board name is the same.
 
-Usage: python3 cc_boards.py [number_of_crawls] > boards.txt
+Usage: python3 cc_boards.py [number_of_crawls] [skip] > boards.txt
+(skip = how many readable crawls to pass over first, so weekly runs rotate through recent crawls)
 """
 import gzip
 import json
@@ -44,6 +45,8 @@ def files(crawl: str) -> list[str]:
 
 def main() -> None:
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+    skip = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    misses = 0
     con = duckdb.connect()
     con.execute("INSTALL httpfs; LOAD httpfs;")
     con.execute("SET http_retries = 8; SET http_retry_wait_ms = 2000; SET http_timeout = 120000;")
@@ -57,6 +60,14 @@ def main() -> None:
             paths = files(crawl)
         except Exception as e:  # some crawls have no columnar index; S3 answers 403 for a missing file
             print(f"{crawl}: skipped ({e})", file=sys.stderr)
+            misses += 1
+            if misses >= 3:  # more likely we are being turned away; stop rather than keep knocking
+                print("Stopping after 3 unreadable crawls in a row", file=sys.stderr)
+                break
+            continue
+        misses = 0
+        if skip > 0:
+            skip -= 1
             continue
         print(f"{crawl}: {len(paths)} index files", file=sys.stderr)
         try:
