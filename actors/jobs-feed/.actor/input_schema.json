@@ -1,0 +1,88 @@
+{
+  "title": "Career Site Jobs Feed input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Job title keywords",
+      "type": "array",
+      "description": "Keep jobs whose title has any of these words or phrases (whole words, any case). \"engineer\" does not match \"engineering\". Leave empty for all jobs.",
+      "editor": "stringList",
+      "prefill": ["backend engineer", "data engineer"],
+      "default": []
+    },
+    "excludeKeywords": {
+      "title": "Exclude title keywords",
+      "type": "array",
+      "description": "Drop jobs whose title has any of these, e.g. senior, intern, manager.",
+      "editor": "stringList",
+      "default": []
+    },
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "Keep jobs whose location contains any of these, e.g. London, Germany, Remote, NY.",
+      "editor": "stringList",
+      "default": []
+    },
+    "remoteOnly": {
+      "title": "Remote only",
+      "type": "boolean",
+      "description": "Keep only jobs the company marks as remote.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted within (days)",
+      "type": "integer",
+      "description": "Keep jobs posted in the last N days, by the career site's own date or the day the index first saw the job, whichever is earlier. 0 means any date.",
+      "minimum": 0,
+      "maximum": 3650,
+      "default": 7
+    },
+    "companies": {
+      "title": "Companies",
+      "type": "array",
+      "description": "Optional. Only these companies: names (Stripe), board names (greenhouse:stripe) or career site links (https://jobs.lever.co/acme).",
+      "editor": "stringList",
+      "default": [],
+      "sectionCaption": "Narrow down"
+    },
+    "ats": {
+      "title": "Career site platforms",
+      "type": "array",
+      "description": "Optional. Only jobs from these platforms.",
+      "editor": "select",
+      "items": { "type": "string", "enum": ["greenhouse", "lever", "ashby"], "enumTitles": ["Greenhouse", "Lever", "Ashby"] },
+      "default": []
+    },
+    "maxResults": {
+      "title": "Max jobs",
+      "type": "integer",
+      "description": "Stop after this many jobs. You pay per job returned, so this also caps the cost.",
+      "minimum": 1,
+      "maximum": 200000,
+      "default": 1000
+    },
+    "onlyNew": {
+      "title": "Only new since last run",
+      "type": "boolean",
+      "description": "Return only jobs this tool has not returned before for the same state key. Use with a daily schedule for job alerts.",
+      "default": false,
+      "sectionCaption": "Alerts"
+    },
+    "stateKey": {
+      "title": "State key",
+      "type": "string",
+      "description": "A name for this search, so two schedules do not share memory. Letters, numbers, dots, dashes, underscores.",
+      "editor": "textfield",
+      "default": "default"
+    },
+    "includeDescription": {
+      "title": "Include job description",
+      "type": "boolean",
+      "description": "Add the full plain-text description, read live from the career site (contact details removed). Slower for large result sets.",
+      "default": false,
+      "sectionCaption": "Advanced"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { redactContactDetails, stableId, toCompanyDomain, truncate, type SignalRecord } from '@company-signals/core';
 import type { Input } from './input.js';
-import type { BoardResult, Posting } from './sources/types.js';
+import type { BoardResult, Posting } from '@company-signals/ats';
 
 const SOURCE_PAGES: Record<Posting['ats'], { name: string; url: string }> = {
   greenhouse: { name: 'Greenhouse Job Board API', url: 'https://developers.greenhouse.io/job-board.html' },

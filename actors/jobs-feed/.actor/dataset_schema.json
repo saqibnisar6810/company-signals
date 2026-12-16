@@ -1,0 +1,50 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": { "type": "string", "title": "Job ID", "description": "Stable id: platform, board name and job id.", "example": "greenhouse:stripe:7123456" },
+      "title": { "type": "string", "title": "Job title", "example": "Backend Engineer, Payments" },
+      "company": { "type": "string", "title": "Company", "example": "Stripe" },
+      "ats": { "type": "string", "title": "Platform", "enum": ["greenhouse", "lever", "ashby"], "example": "greenhouse" },
+      "companyBoardUrl": { "type": "string", "title": "Company career site", "example": "https://job-boards.greenhouse.io/stripe" },
+      "url": { "type": "string", "title": "Job link", "description": "The job on the company's own career site.", "example": "https://stripe.com/jobs/search?gh_jid=7123456" },
+      "locations": { "type": "array", "items": { "type": "string" }, "title": "Locations", "example": ["Toronto, Canada", "Remote in Canada"] },
+      "remote": { "type": ["boolean", "null"], "title": "Remote", "example": true },
+      "workplaceType": { "type": ["string", "null"], "title": "Workplace type", "example": "hybrid" },
+      "employmentType": { "type": ["string", "null"], "title": "Employment type", "example": "Full-time" },
+      "department": { "type": ["string", "null"], "title": "Department", "example": "Engineering" },
+      "team": { "type": ["string", "null"], "title": "Team", "example": "Payments" },
+      "compensation": { "type": ["string", "null"], "title": "Pay range", "description": "As the career site shows it, when it does.", "example": "CA$180,000 - CA$270,000" },
+      "postedAt": { "type": ["string", "null"], "title": "Posted at", "description": "The career site's own date (ISO 8601), when it gives one.", "example": "2026-12-15T14:00:00.000Z" },
+      "postedDate": { "type": "string", "title": "Posted date", "description": "The earlier of the career site's date and the day the index first saw the job.", "example": "2026-12-15" },
+      "firstSeenDate": { "type": "string", "title": "First seen", "example": "2026-12-15" },
+      "isNew": { "type": ["boolean", "null"], "title": "New since last run", "description": "Only set in only-new mode.", "example": null },
+      "description": { "type": ["string", "null"], "title": "Description", "description": "Plain text, contact details removed. Only when requested.", "example": null },
+      "indexUpdatedAt": { "type": "string", "title": "Index updated at", "example": "2026-12-16T01:20:00.000Z" }
+    },
+    "required": ["id", "title", "company", "ats", "url", "postedDate", "indexUpdatedAt"]
+  },
+  "views": {
+    "jobs": {
+      "title": "Jobs",
+      "transformation": {
+        "fields": ["postedDate", "title", "company", "locations", "remote", "compensation", "department", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "postedDate": { "label": "Posted", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "company": { "label": "Company", "format": "text" },
+          "locations": { "label": "Locations", "format": "array" },
+          "remote": { "label": "Remote", "format": "boolean" },
+          "compensation": { "label": "Pay", "format": "text" },
+          "department": { "label": "Department", "format": "text" },
+          "url": { "label": "Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

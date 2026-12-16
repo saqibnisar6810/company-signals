@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate, successRate } from '../src/lib.js';
+import { evaluate, jobRecordProblem, successRate } from '../src/lib.js';
 
 const good = {
   recordId: 'abcdefghijkl',
@@ -31,5 +31,15 @@ describe('health', () => {
   it('ignores user aborts', () => {
     expect(successRate({ SUCCEEDED: 19, ABORTED: 50, FAILED: 1 })).toBe(0.95);
     expect(successRate({})).toBeNull();
+  });
+});
+
+describe('jobRecordProblem', () => {
+  const rec = { id: 'greenhouse:a:1', title: 'Engineer', company: 'A', ats: 'greenhouse', url: 'https://x/1', postedDate: '2026-12-16', indexUpdatedAt: new Date().toISOString() };
+  it('accepts a fresh job and flags missing fields or a stale index', () => {
+    expect(jobRecordProblem(rec)).toBeNull();
+    expect(jobRecordProblem({ ...rec, url: 'nope' })).toMatch(/link/);
+    expect(jobRecordProblem({ ...rec, title: '' })).toMatch(/title/);
+    expect(jobRecordProblem({ ...rec, indexUpdatedAt: '2026-01-01T00:00:00Z' })).toMatch(/hours old/);
   });
 });

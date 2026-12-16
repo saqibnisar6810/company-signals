@@ -1,0 +1,9 @@
+{
+  "_note": "Boards to always include, on top of what discovery finds. Format: ats:slug, or lever-eu:slug.",
+  "boards": [
+    "greenhouse:airbnb", "greenhouse:stripe", "greenhouse:figma", "greenhouse:discord", "greenhouse:databricks",
+    "greenhouse:cloudflare", "greenhouse:gitlab", "greenhouse:robinhood", "greenhouse:coinbase", "greenhouse:anthropic",
+    "lever:palantir", "lever:plaid", "lever:spotify", "lever:netflix",
+    "ashby:openai", "ashby:notion", "ashby:ramp", "ashby:linear", "ashby:vercel", "ashby:supabase"
+  ]
+}

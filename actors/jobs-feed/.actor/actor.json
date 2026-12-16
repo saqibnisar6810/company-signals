@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "career-site-jobs-feed",
+  "title": "Career Site Jobs Feed (Greenhouse, Lever, Ashby)",
+  "description": "Search fresh jobs straight from company career sites on Greenhouse, Lever and Ashby. Filter by title keywords, location, remote, company and date. Daily-updated index, pay ranges when shown, only-new mode for alerts. $3 per 1,000 jobs.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile",
+  "output": "./output_schema.json"
+}

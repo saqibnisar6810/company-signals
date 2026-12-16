@@ -12,6 +12,7 @@
     "start:dev": "tsx src/main.ts"
   },
   "dependencies": {
+    "@company-signals/ats": "workspace:*",
     "@company-signals/core": "workspace:*",
     "apify": "^3.8.0",
     "zod": "^3.24.0"

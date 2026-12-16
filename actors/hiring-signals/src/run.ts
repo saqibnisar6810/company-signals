@@ -1,10 +1,10 @@
 import { HttpClient, mapPool, SignalRecord, type SeenStore } from '@company-signals/core';
 import { companyDomain, matchesFilters, postingRecordId, toPostingRecord, toSummaryRecord } from './build.js';
 import { parseCompanyRef, type CompanyRef, type Input } from './input.js';
-import { fetchAshby } from './sources/ashby.js';
-import { fetchGreenhouse } from './sources/greenhouse.js';
-import { fetchLever } from './sources/lever.js';
-import type { BoardResult } from './sources/types.js';
+import { fetchAshby } from '@company-signals/ats';
+import { fetchGreenhouse } from '@company-signals/ats';
+import { fetchLever } from '@company-signals/ats';
+import type { BoardResult } from '@company-signals/ats';
 
 export const EVENTS = { posting: 'posting', summary: 'company-summary' } as const;
 

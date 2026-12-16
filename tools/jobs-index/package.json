@@ -1,0 +1,16 @@
+{
+  "name": "@company-signals/jobs-index",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "discover": "tsx src/main.ts discover",
+    "refresh": "tsx src/main.ts refresh",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@company-signals/ats": "workspace:*",
+    "@company-signals/core": "workspace:*"
+  }
+}

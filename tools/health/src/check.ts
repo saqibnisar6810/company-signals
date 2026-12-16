@@ -23,7 +23,7 @@ interface Run { id: string; status: string; defaultDatasetId: string }
 
 const cfg = JSON.parse(readFileSync(new URL('../checks.json', import.meta.url), 'utf8')) as {
   minPublicSuccessRate: number;
-  checks: Array<{ actor: string; input: unknown; minItems: number }>;
+  checks: Array<{ actor: string; input: unknown; minItems: number; shape?: 'signal' | 'job' }>;
 };
 
 const me = await fetch(`${API}/users/me`, { headers: auth }).then((r) => (r.ok ? (r.json() as Promise<{ data: { username?: string } }>) : null)).catch(() => null);
@@ -58,6 +58,7 @@ for (const c of cfg.checks) {
         minItems: c.minItems,
         publicStats: act.stats?.publicActorRunStats30Days ?? null,
         minPublicSuccessRate: cfg.minPublicSuccessRate,
+        shape: c.shape,
       }),
     );
   } catch (e) {

@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Career Site Jobs Feed output",
+  "description": "Jobs from company career sites on Greenhouse, Lever and Ashby that match your filters.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Jobs",
+      "description": "One record per job: title, company, locations, remote flag, pay range when shown, department, posting date and link.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=jobs"
+    },
+    "runReport": {
+      "type": "string",
+      "title": "Run report",
+      "description": "How fresh the index was, how many jobs were scanned, matched and returned.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_REPORT"
+    }
+  }
+}

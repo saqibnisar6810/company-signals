@@ -1,0 +1,41 @@
+name: jobs-index
+# Builds the shared jobs index that the Jobs Feed tool reads (tools/jobs-index).
+# Daily refresh at 05:30 Pakistan time; discovery of new company boards every Sunday night first.
+on:
+  schedule:
+    - cron: '30 0 * * *'
+    - cron: '0 21 * * 0'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: refresh, or discover then refresh
+        type: choice
+        options: [refresh, discover]
+        default: refresh
+      cc_collections:
+        description: Common Crawl collections to read when discovering (newest first)
+        default: '1'
+permissions:
+  contents: read
+concurrency: { group: jobs-index, cancel-in-progress: false }
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @company-signals/core run build && pnpm --filter @company-signals/ats run build
+      - name: Discover new company boards
+        if: github.event.schedule == '0 21 * * 0' || github.event.inputs.mode == 'discover'
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          CC_COLLECTIONS: ${{ github.event.inputs.cc_collections || '1' }}
+        run: pnpm --filter @company-signals/jobs-index run discover
+      - name: Refresh the jobs index
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: pnpm --filter @company-signals/jobs-index run refresh

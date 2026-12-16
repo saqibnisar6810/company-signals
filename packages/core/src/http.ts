@@ -61,7 +61,27 @@ export class HttpClient {
     return this.requestJson<T>('POST', url, body, headers);
   }
 
+  /** GET text (for line-based feeds). Same retries and spacing; 404 gives null. */
+  async getText(url: string, headers: Record<string, string> = {}): Promise<string | null> {
+    return this.request('GET', url, undefined, { Accept: '*/*', ...headers }, (res) => res.text());
+  }
+
+  /** GET raw bytes (for gzipped files). Same retries and spacing; 404 gives null. */
+  async getBytes(url: string, headers: Record<string, string> = {}): Promise<Uint8Array | null> {
+    return this.request('GET', url, undefined, { Accept: '*/*', ...headers }, async (res) => new Uint8Array(await res.arrayBuffer()));
+  }
+
   private async requestJson<T>(method: 'GET' | 'POST', url: string, body: unknown, headers: Record<string, string>): Promise<T | null> {
+    return this.request(method, url, body, headers, async (res) => (await res.json()) as T);
+  }
+
+  private async request<T>(
+    method: 'GET' | 'POST',
+    url: string,
+    body: unknown,
+    headers: Record<string, string>,
+    read: (res: Response) => Promise<T>,
+  ): Promise<T | null> {
     const host = new URL(url).host;
     let lastErr: unknown;
     for (let attempt = 1; attempt <= this.o.retries; attempt++) {
@@ -79,7 +99,7 @@ export class HttpClient {
           signal: AbortSignal.timeout(this.o.timeoutMs),
         });
         if (res.status === 404) return null;
-        if (res.ok) return (await res.json()) as T;
+        if (res.ok) return await read(res);
         const detail = RETRY_STATUS.has(res.status) ? '' : (await res.text().catch(() => '')).slice(0, 300);
         const err = new HttpError(`${method} ${url} -> ${res.status}${detail ? `: ${detail}` : ''}`, res.status, url);
         if (!RETRY_STATUS.has(res.status)) throw err;
@@ -94,14 +114,13 @@ export class HttpClient {
     throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
   }
 
+  /** Reserves the next free slot for the host first, so parallel callers stay spaced too. */
   private async space(host: string): Promise<void> {
     const prev = this.lastCall.get(host);
     const now = Date.now();
-    if (prev !== undefined) {
-      const wait = prev + this.o.minIntervalMs - now;
-      if (wait > 0) await this.o.sleep(wait);
-    }
-    this.lastCall.set(host, Date.now());
+    const slot = prev === undefined ? now : Math.max(now, prev + this.o.minIntervalMs);
+    this.lastCall.set(host, slot);
+    if (slot > now) await this.o.sleep(slot - now);
   }
 
   private retryDelay(attempt: number, retryAfter: string | null): number {

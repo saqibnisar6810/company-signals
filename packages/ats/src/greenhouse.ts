@@ -17,11 +17,12 @@ interface GhJob {
   metadata?: Array<{ name?: string; value?: unknown }> | null;
 }
 
-export async function fetchGreenhouse(http: HttpClient, slug: string, withContent: boolean): Promise<BoardResult | null> {
+/** knownName skips the second call for the board's display name, for callers that cached it. */
+export async function fetchGreenhouse(http: HttpClient, slug: string, withContent: boolean, knownName?: string): Promise<BoardResult | null> {
   const enc = encodeURIComponent(slug);
   const jobs = await http.getJson<{ jobs?: GhJob[] }>(`${BASE}/${enc}/jobs${withContent ? '?content=true' : ''}`);
   if (!jobs || !Array.isArray(jobs.jobs)) return null;
-  const board = await http.getJson<{ name?: string }>(`${BASE}/${enc}`).catch(() => null);
+  const board = knownName ? { name: knownName } : await http.getJson<{ name?: string }>(`${BASE}/${enc}`).catch(() => null);
   return {
     ats: 'greenhouse',
     slug,

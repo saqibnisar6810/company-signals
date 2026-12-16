@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Ats } from './sources/types.js';
+import type { Ats } from '@company-signals/ats';
 
 export const Input = z.object({
   companies: z.array(z.string().trim().min(1)).min(1, 'Add at least one company').max(1000),

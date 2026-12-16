@@ -24,6 +24,18 @@
         "maxResults": 5
       },
       "minItems": 3
+    },
+    {
+      "actor": "career-site-jobs-feed",
+      "input": {
+        "keywords": [
+          "engineer"
+        ],
+        "postedWithinDays": 3,
+        "maxResults": 5
+      },
+      "minItems": 3,
+      "shape": "job"
     }
   ]
 }
