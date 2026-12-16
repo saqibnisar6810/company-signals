@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "name": "awards-recent",
+      "method": "POST",
+      "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "maxChars": 30000,
+      "body": {
+        "filters": {
+          "award_type_codes": ["A", "B", "C", "D"],
+          "time_period": [{ "start_date": "2026-12-13", "end_date": "2026-12-16", "date_type": "action_date" }]
+        },
+        "fields": ["Award ID", "Recipient Name", "Recipient UEI", "recipient_id", "Start Date", "End Date", "Award Amount", "Total Outlays", "Description", "def_codes", "Awarding Agency", "Awarding Sub Agency", "Contract Award Type", "NAICS", "PSC", "Place of Performance State Code", "Place of Performance City Code", "Place of Performance Country Code", "Recipient Location", "Primary Place of Performance", "generated_internal_id", "Last Modified Date", "Base Obligation Date", "COVID-19 Obligations"],
+        "sort": "Award Amount",
+        "order": "desc",
+        "limit": 5,
+        "page": 1
+      }
+    },
+    {
+      "name": "awards-new-business",
+      "method": "POST",
+      "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "maxChars": 12000,
+      "body": {
+        "filters": {
+          "award_type_codes": ["A", "B", "C", "D"],
+          "recipient_type_names": ["category_business"],
+          "naics_codes": { "require": ["541511"] },
+          "time_period": [{ "start_date": "2026-12-13", "end_date": "2026-12-16", "date_type": "new_awards_only" }]
+        },
+        "fields": ["Award ID", "Recipient Name", "Recipient UEI", "Start Date", "Award Amount", "Awarding Agency", "NAICS", "Place of Performance State Code", "generated_internal_id", "Base Obligation Date"],
+        "sort": "Base Obligation Date",
+        "order": "desc",
+        "limit": 3,
+        "page": 1
+      }
+    },
+    {
+      "name": "award-detail",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_75N95025D00023_7529_-NONE-_-NONE-/",
+      "maxChars": 12000
+    },
+    {
+      "name": "recipient-search",
+      "method": "POST",
+      "url": "https://api.usaspending.gov/api/v2/autocomplete/recipient/",
+      "maxChars": 3000,
+      "body": { "search_text": "booz allen", "limit": 3 }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+name: capture
+# Manual only. Prints real responses from a source API so tests can use real samples.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: Request file under tools/capture
+        required: true
+        default: usaspending.json
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/capture/capture.mjs "tools/capture/${{ github.event.inputs.file }}"
