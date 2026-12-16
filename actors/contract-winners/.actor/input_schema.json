@@ -1,0 +1,93 @@
+{
+  "title": "Contract Winners input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "daysBack": {
+      "title": "Awarded in the last (days)",
+      "type": "integer",
+      "description": "New contract awards first signed in the last N days. USAspending usually shows civilian awards within a few days; Defense awards can appear later.",
+      "minimum": 1,
+      "maximum": 365,
+      "default": 7,
+      "prefill": 7
+    },
+    "naicsCodes": {
+      "title": "Industry (NAICS codes)",
+      "type": "array",
+      "description": "2 to 6 digit NAICS codes, e.g. 5415 for IT services or 236220 for commercial building. A short code includes everything under it. Leave empty for all industries.",
+      "editor": "stringList",
+      "prefill": ["541511", "541512"],
+      "default": []
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "description": "Words found in the award, e.g. cybersecurity, cloud. Leave empty for all.",
+      "editor": "stringList",
+      "default": []
+    },
+    "agencies": {
+      "title": "Awarding agencies",
+      "type": "array",
+      "description": "Full top-level agency names, e.g. Department of Defense, Department of Veterans Affairs, General Services Administration.",
+      "editor": "stringList",
+      "default": []
+    },
+    "states": {
+      "title": "Place of work (states)",
+      "type": "array",
+      "description": "2-letter state codes where the work happens, e.g. TX, VA.",
+      "editor": "stringList",
+      "default": []
+    },
+    "minAmount": {
+      "title": "Minimum amount (USD)",
+      "type": "integer",
+      "description": "Skip awards below this amount. 0 means no minimum.",
+      "minimum": 0,
+      "default": 0
+    },
+    "maxAmount": {
+      "title": "Maximum amount (USD)",
+      "type": "integer",
+      "description": "Skip awards above this amount. 0 means no maximum.",
+      "minimum": 0,
+      "default": 0
+    },
+    "awardTypes": {
+      "title": "Award types",
+      "type": "array",
+      "description": "Which kinds of contract award to include.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["definitive", "purchase_order", "delivery_order", "bpa_call"],
+        "enumTitles": ["Definitive contract", "Purchase order", "Delivery or task order", "BPA call"]
+      },
+      "default": ["definitive", "purchase_order", "delivery_order", "bpa_call"]
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Stop after this many awards. Newest first.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 200,
+      "prefill": 50
+    },
+    "onlyNew": {
+      "title": "Only new since last run",
+      "type": "boolean",
+      "description": "Return only awards this tool has not returned before for the same state key. Use with a daily schedule.",
+      "default": false
+    },
+    "stateKey": {
+      "title": "State key",
+      "type": "string",
+      "description": "A name for this watchlist, so two schedules keep separate memory.",
+      "default": "default",
+      "editor": "textfield"
+    }
+  }
+}

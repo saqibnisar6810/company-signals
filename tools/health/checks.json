@@ -5,8 +5,23 @@
     {
       "actor": "hiring-signals",
       "input": {
-        "companies": ["https://boards.greenhouse.io/gitlab", "https://jobs.lever.co/palantir", "https://jobs.ashbyhq.com/ramp"],
+        "companies": [
+          "https://boards.greenhouse.io/gitlab",
+          "https://jobs.lever.co/palantir",
+          "https://jobs.ashbyhq.com/ramp"
+        ],
         "maxPostingsPerCompany": 3
+      },
+      "minItems": 3
+    },
+    {
+      "actor": "contract-winners",
+      "input": {
+        "daysBack": 7,
+        "naicsCodes": [
+          "5415"
+        ],
+        "maxResults": 5
       },
       "minItems": 3
     }

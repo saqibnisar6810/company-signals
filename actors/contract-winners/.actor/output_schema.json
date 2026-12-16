@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Contract Winners output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Contract awards",
+      "description": "One record per new federal contract award: winner, amount, agency, industry codes, place of work and link.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=awards"
+    },
+    "runReport": {
+      "type": "string",
+      "title": "Run report",
+      "description": "Date range, awards read, saved and left out.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_REPORT"
+    }
+  }
+}

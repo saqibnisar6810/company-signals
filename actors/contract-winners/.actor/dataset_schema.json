@@ -1,0 +1,307 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "recordId": {
+        "type": "string",
+        "title": "Record ID",
+        "example": "8a1f0c2d9e7b6a5c4d3e2f10"
+      },
+      "signalType": {
+        "type": "string",
+        "title": "Signal type",
+        "example": "contract"
+      },
+      "company": {
+        "type": "object",
+        "title": "Company",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Winner",
+            "example": "MINBURN TECHNOLOGY GROUP, LLC"
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": null
+          },
+          "sourceCompanyId": {
+            "type": "string",
+            "title": "UEI",
+            "example": "uei:JCBMLGPE6Z71"
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "USA"
+          }
+        }
+      },
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "example": "MINBURN TECHNOLOGY GROUP, LLC won $1.2M from Department of State"
+      },
+      "url": {
+        "type": "string",
+        "title": "USAspending link",
+        "example": "https://www.usaspending.gov/award/CONT_AWD_19AQMM24F0570_1900_NNG15SD34B_8000"
+      },
+      "eventDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Awarded on",
+        "example": "2026-12-14T00:00:00.000Z"
+      },
+      "observedAt": {
+        "type": "string",
+        "example": "2026-12-16T09:00:00.000Z"
+      },
+      "isNew": {
+        "type": "boolean",
+        "example": true
+      },
+      "source": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "USAspending.gov API"
+          },
+          "url": {
+            "type": "string",
+            "example": "https://api.usaspending.gov/docs/endpoints"
+          }
+        }
+      },
+      "details": {
+        "type": "object",
+        "title": "Award details",
+        "properties": {
+          "recordKind": {
+            "type": "string",
+            "example": "contract_award"
+          },
+          "awardId": {
+            "type": "string",
+            "example": "19AQMM24F0570"
+          },
+          "usaspendingId": {
+            "type": "string",
+            "example": "CONT_AWD_19AQMM24F0570_1900_NNG15SD34B_8000"
+          },
+          "amountUsd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "example": 1215000.5
+          },
+          "awardType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "DELIVERY ORDER"
+          },
+          "awardedOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "2026-12-14"
+          },
+          "startDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "2026-12-15"
+          },
+          "endDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "2027-12-14"
+          },
+          "awardingAgency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Department of State"
+          },
+          "awardingSubAgency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Department of State"
+          },
+          "naicsCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "541512"
+          },
+          "naicsDescription": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Computer Systems Design Services"
+          },
+          "pscCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "DA01"
+          },
+          "pscDescription": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "It And Telecom - Business Application Development Support Services (Labor)"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "IT MODERNIZATION SUPPORT"
+          },
+          "recipientUei": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "JCBMLGPE6Z71"
+          },
+          "recipientCity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Mclean"
+          },
+          "recipientState": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "VA"
+          },
+          "recipientZip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "22102"
+          },
+          "workCity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Arlington"
+          },
+          "workState": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "VA"
+          },
+          "workCountry": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "USA"
+          }
+        }
+      }
+    },
+    "required": [
+      "recordId",
+      "signalType",
+      "company",
+      "title",
+      "url",
+      "observedAt",
+      "isNew",
+      "source",
+      "details"
+    ]
+  },
+  "views": {
+    "awards": {
+      "title": "Contract awards",
+      "transformation": {
+        "fields": [
+          "company.name",
+          "details.amountUsd",
+          "details.awardingAgency",
+          "details.naicsCode",
+          "details.naicsDescription",
+          "details.workState",
+          "details.awardedOn",
+          "isNew",
+          "url"
+        ],
+        "flatten": [
+          "company",
+          "details"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company.name": {
+            "label": "Winner"
+          },
+          "details.amountUsd": {
+            "label": "Amount (USD)",
+            "format": "number"
+          },
+          "details.awardingAgency": {
+            "label": "Agency"
+          },
+          "details.naicsCode": {
+            "label": "NAICS"
+          },
+          "details.naicsDescription": {
+            "label": "Industry"
+          },
+          "details.workState": {
+            "label": "Work state"
+          },
+          "details.awardedOn": {
+            "label": "Awarded on"
+          },
+          "isNew": {
+            "label": "New",
+            "format": "boolean"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

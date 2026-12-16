@@ -53,18 +53,34 @@ export class HttpClient {
 
   /** GET JSON. Returns null on 404, so a wrong board name is "no data", not a crash. */
   async getJson<T = unknown>(url: string, headers: Record<string, string> = {}): Promise<T | null> {
+    return this.requestJson<T>('GET', url, undefined, headers);
+  }
+
+  /** POST a JSON body and read JSON back. Same retries and spacing as getJson; 404 gives null. */
+  async postJson<T = unknown>(url: string, body: unknown, headers: Record<string, string> = {}): Promise<T | null> {
+    return this.requestJson<T>('POST', url, body, headers);
+  }
+
+  private async requestJson<T>(method: 'GET' | 'POST', url: string, body: unknown, headers: Record<string, string>): Promise<T | null> {
     const host = new URL(url).host;
     let lastErr: unknown;
     for (let attempt = 1; attempt <= this.o.retries; attempt++) {
       await this.space(host);
       try {
         const res = await this.o.fetchImpl(url, {
-          headers: { 'User-Agent': this.o.userAgent, Accept: 'application/json', ...headers },
+          method,
+          headers: {
+            'User-Agent': this.o.userAgent,
+            Accept: 'application/json',
+            ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+            ...headers,
+          },
+          body: body === undefined ? undefined : JSON.stringify(body),
           signal: AbortSignal.timeout(this.o.timeoutMs),
         });
         if (res.status === 404) return null;
         if (res.ok) return (await res.json()) as T;
-        const err = new HttpError(`GET ${url} -> ${res.status}`, res.status, url);
+        const err = new HttpError(`${method} ${url} -> ${res.status}`, res.status, url);
         if (!RETRY_STATUS.has(res.status)) throw err;
         lastErr = err;
         await this.o.sleep(this.retryDelay(attempt, res.headers.get('retry-after')));

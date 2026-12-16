@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "contract-winners",
+  "title": "US Federal Contract Winners (USAspending)",
+  "description": "Companies that just won US federal contracts: who won, amount, agency, NAICS and PSC codes, place of work and dates, from the official USAspending.gov API. Filter by industry, agency, state and amount. Only-new mode for daily sales alerts.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile"
+}

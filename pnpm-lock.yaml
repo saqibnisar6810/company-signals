@@ -24,6 +24,18 @@ importers:
         specifier: ^3.2.0
         version: 3.2.7(@types/node@22.20.8)(tsx@4.23.16)
 
+  actors/contract-winners:
+    dependencies:
+      '@company-signals/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      apify:
+        specifier: ^3.8.0
+        version: 3.8.0
+      zod:
+        specifier: ^3.24.0
+        version: 3.25.76
+
   actors/hiring-signals:
     dependencies:
       '@company-signals/core':

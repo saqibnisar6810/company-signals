@@ -1,0 +1,335 @@
+{
+ "spending_level": "awards",
+ "limit": 5,
+ "results": [
+  {
+   "internal_id": 113254172,
+   "Award ID": "47QFRA24F0006",
+   "Recipient Name": "BOOZ ALLEN HAMILTON INC",
+   "Recipient UEI": "JCBMLGPE6Z71",
+   "recipient_id": "ffca72e5-fba2-798a-6969-2a6c45e9f985-C",
+   "Start Date": "2024-05-01",
+   "End Date": "2027-04-30",
+   "Award Amount": 718187032.9,
+   "Total Outlays": 0.0,
+   "Description": "CDM DEFEND GROUP BD  BRIDGE TASK ORDER",
+   "def_codes": [
+    "Q"
+   ],
+   "Awarding Agency": "General Services Administration",
+   "Awarding Sub Agency": "Federal Acquisition Service",
+   "Contract Award Type": "DELIVERY ORDER",
+   "NAICS": {
+    "code": "541512",
+    "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+   },
+   "PSC": {
+    "code": "DA01",
+    "description": "IT AND TELECOM - BUSINESS APPLICATION/APPLICATION DEVELOPMENT SUPPORT SERVICES (LABOR)"
+   },
+   "Place of Performance State Code": "VA",
+   "Place of Performance City Code": null,
+   "Place of Performance Country Code": "USA",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "VA",
+    "state_name": "Virginia",
+    "city_name": "MCLEAN",
+    "county_code": "059",
+    "county_name": "FAIRFAX",
+    "address_line1": "8283 GREENSBORO DR",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "11",
+    "zip4": "3830",
+    "zip5": "22102",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Primary Place of Performance": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "VA",
+    "state_name": "Virginia",
+    "city_name": "ARLINGTON",
+    "county_code": "013",
+    "county_name": "ARLINGTON",
+    "congressional_code": "08",
+    "zip4": "222091527",
+    "zip5": "22209"
+   },
+   "generated_internal_id": "CONT_AWD_47QFRA24F0006_4732_47QTCK18D0004_4732",
+   "Last Modified Date": "2026-12-14 15:15:54",
+   "Base Obligation Date": "2024-04-19",
+   "COVID-19 Obligations": 0,
+   "awarding_agency_id": 614,
+   "agency_slug": "general-services-administration"
+  },
+  {
+   "internal_id": 124683352,
+   "Award ID": "70B01C26F00000165",
+   "Recipient Name": "GRANITE CONSTRUCTION COMPANY",
+   "Recipient UEI": "VAYJNMM2KBE5",
+   "recipient_id": "5c5c255f-88aa-e029-7b17-f53d64e0734a-C",
+   "Start Date": "2026-03-09",
+   "End Date": "2027-06-22",
+   "Award Amount": 574557704.59,
+   "Total Outlays": 111305109.7,
+   "Description": "BORDER WALL CONSTRUCTION- VERTICAL BARRIER, LAREDO TEXAS SECTOR, LRT-4",
+   "def_codes": [
+    "Q"
+   ],
+   "Awarding Agency": "Department of Homeland Security",
+   "Awarding Sub Agency": "U.S. Customs and Border Protection",
+   "Contract Award Type": "DELIVERY ORDER",
+   "NAICS": {
+    "code": "236220",
+    "description": "COMMERCIAL AND INSTITUTIONAL BUILDING CONSTRUCTION"
+   },
+   "PSC": {
+    "code": "Y1LB",
+    "description": "CONSTRUCTION OF HIGHWAYS, ROADS, STREETS, BRIDGES, AND RAILWAYS"
+   },
+   "Place of Performance State Code": "TX",
+   "Place of Performance City Code": null,
+   "Place of Performance Country Code": "USA",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "CA",
+    "state_name": "California",
+    "city_name": "WATSONVILLE",
+    "county_code": "087",
+    "county_name": "SANTA CRUZ",
+    "address_line1": "585 W BEACH ST",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "18",
+    "zip4": "5123",
+    "zip5": "95076",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Primary Place of Performance": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "TX",
+    "state_name": "Texas",
+    "city_name": "LAREDO",
+    "county_code": "479",
+    "county_name": "WEBB",
+    "congressional_code": "28",
+    "zip4": "780401001",
+    "zip5": "78040"
+   },
+   "generated_internal_id": "CONT_AWD_70B01C26F00000165_7014_70B01C26D00000004_7014",
+   "Last Modified Date": "2026-12-14 12:52:03",
+   "Base Obligation Date": "2026-03-09",
+   "COVID-19 Obligations": 0,
+   "awarding_agency_id": 766,
+   "agency_slug": "department-of-homeland-security"
+  },
+  {
+   "internal_id": 112088937,
+   "Award ID": "36C10D24F0021",
+   "Recipient Name": "ACCENTURE FEDERAL SERVICES LLC",
+   "Recipient UEI": "C47BNA8GM833",
+   "recipient_id": "d41a6b8a-9d6a-0d28-7e24-989e31731aad-C",
+   "Start Date": "2023-12-30",
+   "End Date": "2026-12-29",
+   "Award Amount": 385730049.72,
+   "Total Outlays": 331525527.19,
+   "Description": "VBA DGIB SUPPORT SERVICES PURCHASE",
+   "def_codes": [
+    "Q"
+   ],
+   "Awarding Agency": "Department of Veterans Affairs",
+   "Awarding Sub Agency": "Department of Veterans Affairs",
+   "Contract Award Type": "DELIVERY ORDER",
+   "NAICS": {
+    "code": "541512",
+    "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+   },
+   "PSC": {
+    "code": "R499",
+    "description": "SUPPORT- PROFESSIONAL: OTHER"
+   },
+   "Place of Performance State Code": "DC",
+   "Place of Performance City Code": null,
+   "Place of Performance Country Code": "USA",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "VA",
+    "state_name": "Virginia",
+    "city_name": "ARLINGTON",
+    "county_code": "013",
+    "county_name": "ARLINGTON",
+    "address_line1": "800 N GLEBE RD STE 300",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "08",
+    "zip4": "2149",
+    "zip5": "22203",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Primary Place of Performance": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "DC",
+    "state_name": "District Of Columbia",
+    "city_name": "WASHINGTON",
+    "county_code": "001",
+    "county_name": "DISTRICT OF COLUMBIA",
+    "congressional_code": "98",
+    "zip4": "200061053",
+    "zip5": "20006"
+   },
+   "generated_internal_id": "CONT_AWD_36C10D24F0021_3600_47QTCK18D0036_4732",
+   "Last Modified Date": "2026-12-14 16:09:49",
+   "Base Obligation Date": "2023-12-29",
+   "COVID-19 Obligations": 0,
+   "awarding_agency_id": 561,
+   "agency_slug": "department-of-veterans-affairs"
+  },
+  {
+   "internal_id": 110846989,
+   "Award ID": "19AQMM24F0570",
+   "Recipient Name": "MINBURN TECHNOLOGY GROUP, LLC",
+   "Recipient UEI": "WN8JFVZTBCA5",
+   "recipient_id": "625ff1da-e9a2-cbdc-c8b3-fdd521fd1efc-C",
+   "Start Date": "2024-03-01",
+   "End Date": "2027-02-28",
+   "Award Amount": 381393284.94,
+   "Total Outlays": 0.0,
+   "Description": "MICROSOFT LICENSES",
+   "def_codes": [
+    "Q"
+   ],
+   "Awarding Agency": "Department of State",
+   "Awarding Sub Agency": "Department of State",
+   "Contract Award Type": "DELIVERY ORDER",
+   "NAICS": {
+    "code": "541519",
+    "description": "OTHER COMPUTER RELATED SERVICES"
+   },
+   "PSC": {
+    "code": "7A21",
+    "description": "IT AND TELECOM - BUSINESS APPLICATION SOFTWARE (PERPETUAL LICENSE SOFTWARE)"
+   },
+   "Place of Performance State Code": "VA",
+   "Place of Performance City Code": null,
+   "Place of Performance Country Code": "USA",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "VA",
+    "state_name": "Virginia",
+    "city_name": "GREAT FALLS",
+    "county_code": "059",
+    "county_name": "FAIRFAX",
+    "address_line1": "9716 ARNON CHAPEL RD",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "11",
+    "zip4": "3911",
+    "zip5": "22066",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Primary Place of Performance": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "VA",
+    "state_name": "Virginia",
+    "city_name": "GREAT FALLS",
+    "county_code": "059",
+    "county_name": "FAIRFAX",
+    "congressional_code": "11",
+    "zip4": "220663911",
+    "zip5": "22066"
+   },
+   "generated_internal_id": "CONT_AWD_19AQMM24F0570_1900_NNG15SD34B_8000",
+   "Last Modified Date": "2026-12-14 14:43:24",
+   "Base Obligation Date": "2024-03-18",
+   "COVID-19 Obligations": 0,
+   "awarding_agency_id": 315,
+   "agency_slug": "department-of-state"
+  },
+  {
+   "internal_id": 125657611,
+   "Award ID": "91003125C0011",
+   "Recipient Name": "MAXIMUS FEDERAL SERVICES, INC.",
+   "Recipient UEI": "TREKW6J3QSF5",
+   "recipient_id": "f87b435f-0b05-95c9-7c0e-e60df7cdff50-C",
+   "Start Date": "2025-02-01",
+   "End Date": "2027-01-31",
+   "Award Amount": 327711283.98,
+   "Total Outlays": 121366130.87,
+   "Description": "THE PURPOSE OF DMCS IS TO MANAGE THE DEFAULT LOAN PORTFOLIO, AND STORE, MANAGE, PROTECT, AND PROVIDE STUDENT LOAN DEBTORS IN DEFAULT AVAILABLE INFORMATION UNDER THE HEA. DMCS ENABLES BORROWERS, WHO SO CHOSE, TO MAKE PAYMENTS ON THEIR ACCOUNTS AND SEN",
+   "def_codes": [
+    "Q"
+   ],
+   "Awarding Agency": "Department of Education",
+   "Awarding Sub Agency": "Department of Education",
+   "Contract Award Type": "DEFINITIVE CONTRACT",
+   "NAICS": {
+    "code": "541512",
+    "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+   },
+   "PSC": {
+    "code": "R710",
+    "description": "SUPPORT- MANAGEMENT: FINANCIAL"
+   },
+   "Place of Performance State Code": "VA",
+   "Place of Performance City Code": null,
+   "Place of Performance Country Code": "USA",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "VA",
+    "state_name": "Virginia",
+    "city_name": "MCLEAN",
+    "county_code": "059",
+    "county_name": "FAIRFAX",
+    "address_line1": "1600 TYSONS BLVD STE 300",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "11",
+    "zip4": "4894",
+    "zip5": "22102",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Primary Place of Performance": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "VA",
+    "state_name": "Virginia",
+    "city_name": "MCLEAN",
+    "county_code": "059",
+    "county_name": "FAIRFAX",
+    "congressional_code": "11",
+    "zip4": "221020002",
+    "zip5": "22102"
+   },
+   "generated_internal_id": "CONT_AWD_91003125C0011_9100_-NONE-_-NONE-",
+   "Last Modified Date": "2026-12-14 06:54:08",
+   "Base Obligation Date": "2025-02-05",
+   "COVID-19 Obligations": 0,
+   "awarding_agency_id": 1068,
+   "agency_slug": "department-of-education"
+  }
+ ],
+ "page_metadata": {
+  "page": 1,
+  "hasNext": true,
+  "last_record_unique_id": 125657611,
+  "last_record_sort_value": "32771128398"
+ },
+ "messages": [
+  "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+ ]
+}

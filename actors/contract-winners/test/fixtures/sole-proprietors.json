@@ -1,0 +1,167 @@
+{
+ "spending_level": "awards",
+ "limit": 8,
+ "results": [
+  {
+   "internal_id": 189674480,
+   "Award ID": "36C24827P0180",
+   "Recipient Name": "CONNECT MEDICAL GROUP LLC",
+   "Recipient UEI": "S64RQYJ3KZZ5",
+   "Start Date": "2026-12-14",
+   "Award Amount": 16845.0,
+   "Awarding Agency": "Department of Veterans Affairs",
+   "NAICS": {
+    "code": "339113",
+    "description": "SURGICAL APPLIANCE AND SUPPLIES MANUFACTURING"
+   },
+   "Place of Performance State Code": "CA",
+   "generated_internal_id": "CONT_AWD_36C24827P0180_3600_-NONE-_-NONE-",
+   "Base Obligation Date": "2026-12-14",
+   "Contract Award Type": "PURCHASE ORDER",
+   "awarding_agency_id": 561,
+   "agency_slug": "department-of-veterans-affairs"
+  },
+  {
+   "internal_id": 189674358,
+   "Award ID": "33301127PFP0004",
+   "Recipient Name": "SDG SYSTEMS LLC",
+   "Recipient UEI": "D5EXNL9ALN17",
+   "Start Date": "2026-10-08",
+   "Award Amount": 5555.0,
+   "Awarding Agency": "National Gallery of Art",
+   "NAICS": {
+    "code": "541511",
+    "description": "CUSTOM COMPUTER PROGRAMMING SERVICES"
+   },
+   "Place of Performance State Code": "DC",
+   "generated_internal_id": "CONT_AWD_33301127PFP0004_3355_-NONE-_-NONE-",
+   "Base Obligation Date": "2026-12-14",
+   "Contract Award Type": "PURCHASE ORDER",
+   "awarding_agency_id": null,
+   "agency_slug": null
+  },
+  {
+   "internal_id": 189674351,
+   "Award ID": "28321327FAC051003",
+   "Recipient Name": "CODY-ARON DEBRA R",
+   "Recipient UEI": "ZR4RMVWCEQW9",
+   "Start Date": "2026-12-14",
+   "Award Amount": 12320.0,
+   "Awarding Agency": "Social Security Administration",
+   "NAICS": {
+    "code": "621111",
+    "description": "OFFICES OF PHYSICIANS (EXCEPT MENTAL HEALTH SPECIALISTS)"
+   },
+   "Place of Performance State Code": "IL",
+   "generated_internal_id": "CONT_AWD_28321327FAC051003_2800_28321321AC0540010_2800",
+   "Base Obligation Date": "2026-12-14",
+   "Contract Award Type": "BPA CALL",
+   "awarding_agency_id": 539,
+   "agency_slug": "social-security-administration"
+  },
+  {
+   "internal_id": 189674323,
+   "Award ID": "2031JG27F00048",
+   "Recipient Name": "EVERHART II DONALD",
+   "Recipient UEI": "CEQDX7TE6237",
+   "Start Date": "2026-12-14",
+   "Award Amount": 1000.0,
+   "Awarding Agency": "Department of the Treasury",
+   "NAICS": {
+    "code": "711510",
+    "description": "INDEPENDENT ARTISTS, WRITERS, AND PERFORMERS"
+   },
+   "Place of Performance State Code": "PA",
+   "generated_internal_id": "CONT_AWD_2031JG27F00048_2044_2031JG26D00018_2044",
+   "Base Obligation Date": "2026-12-14",
+   "Contract Award Type": "DELIVERY ORDER",
+   "awarding_agency_id": 456,
+   "agency_slug": "department-of-the-treasury"
+  },
+  {
+   "internal_id": 189674322,
+   "Award ID": "2031JG27F00042",
+   "Recipient Name": "CLARKE ROBERT JAMES",
+   "Recipient UEI": "PE6GP8SKM4Z1",
+   "Start Date": "2026-12-14",
+   "Award Amount": 4000.0,
+   "Awarding Agency": "Department of the Treasury",
+   "NAICS": {
+    "code": "711510",
+    "description": "INDEPENDENT ARTISTS, WRITERS, AND PERFORMERS"
+   },
+   "Place of Performance State Code": "NY",
+   "generated_internal_id": "CONT_AWD_2031JG27F00042_2044_2031JG26D00012_2044",
+   "Base Obligation Date": "2026-12-14",
+   "Contract Award Type": "DELIVERY ORDER",
+   "awarding_agency_id": 456,
+   "agency_slug": "department-of-the-treasury"
+  },
+  {
+   "internal_id": 189674321,
+   "Award ID": "2031JG27F00030",
+   "Recipient Name": "ROBERT KRAIZA",
+   "Recipient UEI": "NWEUWKDW1CG9",
+   "Start Date": "2026-12-14",
+   "Award Amount": 1000.0,
+   "Awarding Agency": "Department of the Treasury",
+   "NAICS": {
+    "code": "711510",
+    "description": "INDEPENDENT ARTISTS, WRITERS, AND PERFORMERS"
+   },
+   "Place of Performance State Code": "PA",
+   "generated_internal_id": "CONT_AWD_2031JG27F00030_2044_2031JG26D00029_2044",
+   "Base Obligation Date": "2026-12-14",
+   "Contract Award Type": "DELIVERY ORDER",
+   "awarding_agency_id": 456,
+   "agency_slug": "department-of-the-treasury"
+  },
+  {
+   "internal_id": 189674256,
+   "Award ID": "19CS8027P0014",
+   "Recipient Name": "PROYECTOS INGENIERIA ARQUITECTURA SOCIEDAD ANONIMA",
+   "Recipient UEI": "ZSA5LNWT7DJ6",
+   "Start Date": "2026-12-14",
+   "Award Amount": 50063.0,
+   "Awarding Agency": "Department of State",
+   "NAICS": {
+    "code": "541310",
+    "description": "ARCHITECTURAL SERVICES"
+   },
+   "Place of Performance State Code": null,
+   "generated_internal_id": "CONT_AWD_19CS8027P0014_1900_-NONE-_-NONE-",
+   "Base Obligation Date": "2026-12-14",
+   "Contract Award Type": "PURCHASE ORDER",
+   "awarding_agency_id": 315,
+   "agency_slug": "department-of-state"
+  },
+  {
+   "internal_id": 189674154,
+   "Award ID": "15M10327PA4700039",
+   "Recipient Name": "BLUELINE ENTERPRISES LLC",
+   "Recipient UEI": "KWKRN6WLALU3",
+   "Start Date": "2026-12-14",
+   "Award Amount": 13998.5,
+   "Awarding Agency": "Department of Justice",
+   "NAICS": {
+    "code": "811111",
+    "description": "GENERAL AUTOMOTIVE REPAIR"
+   },
+   "Place of Performance State Code": "MA",
+   "generated_internal_id": "CONT_AWD_15M10327PA4700039_1544_-NONE-_-NONE-",
+   "Base Obligation Date": "2026-12-14",
+   "Contract Award Type": "PURCHASE ORDER",
+   "awarding_agency_id": 252,
+   "agency_slug": "department-of-justice"
+  }
+ ],
+ "page_metadata": {
+  "page": 1,
+  "hasNext": true,
+  "last_record_unique_id": 189674154,
+  "last_record_sort_value": "1797206400000"
+ },
+ "messages": [
+  "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+ ]
+}
