@@ -1,0 +1,27 @@
+{
+  "_note": "Draft: moves to tools/listing/ once the owner approves the price. The listing workflow only applies files directly in tools/listing/.",
+  "actorId": "l5A6xzCSZli1Qearh",
+  "logo": "docs/assets/contract-winners-logo.png",
+  "fields": {
+    "title": "US Federal Contract Winners (USAspending)",
+    "description": "Companies that just won US federal contracts: who won, amount, agency, NAICS and PSC codes, place of work and dates, from the official USAspending.gov API. Filter by industry, agency, state and amount. Only-new mode for daily sales alerts.",
+    "seoTitle": "Federal Contract Winners from USAspending",
+    "seoDescription": "See which companies just won US federal contracts: winner, amount, agency, NAICS, state and dates from USAspending.gov. Daily only-new alerts for sales.",
+    "actorPermissionLevel": "LIMITED_PERMISSIONS",
+    "defaultRunOptions": { "build": "latest", "timeoutSecs": 3600, "memoryMbytes": 256 }
+  },
+  "categories": [["LEAD_GENERATION", "BUSINESS"]],
+  "pricing": {
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "contract-award": {
+          "eventTitle": "Contract award",
+          "eventDescription": "One new federal contract award: winner, amount, agency, industry codes, place of work, dates and link.",
+          "eventPriceUsd": 0.002,
+          "isPrimaryEvent": true
+        }
+      }
+    }
+  }
+}
