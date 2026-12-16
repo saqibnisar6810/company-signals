@@ -1,0 +1,26 @@
+{
+  "actorId": "irM0ae85UUBIyu51Z",
+  "logo": "docs/assets/jobs-feed-logo.png",
+  "fields": {
+    "title": "Career Site Jobs Feed (Greenhouse, Lever, Ashby)",
+    "description": "Search fresh jobs straight from company career sites on Greenhouse, Lever and Ashby. Filter by title keywords, location, remote, company and date. Daily-updated index, pay ranges when shown, only-new mode for alerts. $3 per 1,000 jobs.",
+    "seoTitle": "Career Site Jobs: Greenhouse, Lever, Ashby",
+    "seoDescription": "Fresh jobs from company career sites on Greenhouse, Lever and Ashby. Filter by title, location, remote and date. Daily index, pay ranges, $3 per 1,000.",
+    "actorPermissionLevel": "LIMITED_PERMISSIONS",
+    "defaultRunOptions": { "build": "latest", "timeoutSecs": 3600, "memoryMbytes": 1024 }
+  },
+  "categories": [["JOBS", "LEAD_GENERATION", "AUTOMATION"], ["JOBS", "LEAD_GENERATION"], ["JOBS"]],
+  "pricing": {
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "job": {
+          "eventTitle": "Job",
+          "eventDescription": "One job returned, with title, company, locations, remote flag, pay range when shown, department, posting date and link.",
+          "eventPriceUsd": 0.003,
+          "isPrimaryEvent": true
+        }
+      }
+    }
+  }
+}
