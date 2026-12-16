@@ -2,13 +2,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { evaluate, toMarkdown, type CheckResult } from './lib.js';
 
 // Runs each published tool on a small input through the Apify API and checks the result.
-// Needs APIFY_TOKEN and APIFY_USERNAME (GitHub secrets). Exits 1 if anything is broken,
-// so the workflow can open a "broken" issue.
+// Needs the APIFY_TOKEN secret. The username is read from the token's own account, so a
+// renamed Apify account keeps working (APIFY_USERNAME is only a fallback). Exits 1 if
+// anything is broken, so the workflow can open a "broken" issue.
 const API = 'https://api.apify.com/v2';
 const token = process.env.APIFY_TOKEN;
-const user = process.env.APIFY_USERNAME;
-if (!token || !user) {
-  console.error('APIFY_TOKEN and APIFY_USERNAME must be set');
+if (!token) {
+  console.error('APIFY_TOKEN must be set');
   process.exit(2);
 }
 const auth = { Authorization: `Bearer ${token}` };
@@ -25,6 +25,14 @@ const cfg = JSON.parse(readFileSync(new URL('../checks.json', import.meta.url), 
   minPublicSuccessRate: number;
   checks: Array<{ actor: string; input: unknown; minItems: number }>;
 };
+
+const me = await fetch(`${API}/users/me`, { headers: auth }).then((r) => (r.ok ? (r.json() as Promise<{ data: { username?: string } }>) : null)).catch(() => null);
+const user = me?.data.username ?? process.env.APIFY_USERNAME;
+if (!user) {
+  console.error('Could not read the Apify username from the token, and APIFY_USERNAME is not set');
+  process.exit(2);
+}
+console.log(`Apify account: ${user}`);
 
 const results: CheckResult[] = [];
 for (const c of cfg.checks) {
