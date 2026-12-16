@@ -1,0 +1,27 @@
+name: listing
+# Fills in each tool's Store listing (text, SEO, categories, permissions, prices, logo)
+# from tools/listing/*.json. It never publishes: that and the Apify terms stay manual.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/listing/**', 'docs/assets/**']
+permissions:
+  contents: read
+concurrency: { group: listing, cancel-in-progress: false }
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Apply listings
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          for f in tools/listing/*.json; do
+            echo "== $f"
+            node tools/listing/apply.mjs "$f"
+          done

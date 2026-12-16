@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Hiring Signals output",
+  "description": "Job postings and per-company hiring summaries from public Greenhouse, Lever and Ashby job boards, in one record shape.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Job postings",
+      "description": "One record per job posting (or per company when you ask for summaries). Each record has company, role, team, location, remote flag, pay range when shown, posting date and link.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=postings"
+    },
+    "summaries": {
+      "type": "string",
+      "title": "Company summaries",
+      "description": "One row per company: open roles, roles posted in the last 7 and 30 days, new since last run, top teams and locations.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=summaries"
+    },
+    "runReport": {
+      "type": "string",
+      "title": "Run report",
+      "description": "Companies found, not found, invalid inputs and errors for this run.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_REPORT"
+    }
+  }
+}

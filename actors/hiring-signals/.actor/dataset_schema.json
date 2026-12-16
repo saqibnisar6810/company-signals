@@ -1,6 +1,64 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "recordId": { "type": "string", "title": "Record ID", "description": "Stable id for this record, the same across runs.", "example": "3f1c2a9e0b7d4c6e8a1b2c3d" },
+      "signalType": { "type": "string", "title": "Signal type", "description": "Always \"hiring\" for this tool.", "example": "hiring" },
+      "company": {
+        "type": "object",
+        "title": "Company",
+        "properties": {
+          "name": { "type": "string", "title": "Company name", "example": "GitLab" },
+          "domain": { "type": ["string", "null"], "title": "Company domain", "description": "Bare domain when the board links to the company's own site.", "example": "gitlab.com" },
+          "sourceCompanyId": { "type": "string", "title": "Board id", "description": "Job board and board name.", "example": "greenhouse:gitlab" },
+          "country": { "type": ["string", "null"], "title": "Country", "example": null }
+        }
+      },
+      "title": { "type": "string", "title": "Role or summary title", "example": "Senior Backend Engineer" },
+      "url": { "type": "string", "title": "Link", "description": "Public link to the posting or job board.", "example": "https://job-boards.greenhouse.io/gitlab/jobs/1234567" },
+      "eventDate": { "type": ["string", "null"], "title": "Posted at", "description": "When the board says the role was published (ISO 8601).", "example": "2026-12-08T14:00:00.000Z" },
+      "observedAt": { "type": "string", "title": "Seen at", "description": "When this run read the record (ISO 8601).", "example": "2026-12-15T12:54:12.000Z" },
+      "isNew": { "type": "boolean", "title": "New since last run", "example": true },
+      "source": {
+        "type": "object",
+        "title": "Source",
+        "properties": {
+          "name": { "type": "string", "example": "Greenhouse Job Board API" },
+          "url": { "type": "string", "example": "https://developers.greenhouse.io/job-board.html" }
+        }
+      },
+      "details": {
+        "type": "object",
+        "title": "Details",
+        "description": "Posting fields (recordKind \"posting\") or summary fields (recordKind \"company_summary\").",
+        "properties": {
+          "recordKind": { "type": "string", "enum": ["posting", "company_summary"], "example": "posting" },
+          "ats": { "type": "string", "enum": ["greenhouse", "lever", "ashby"], "example": "greenhouse" },
+          "jobId": { "type": "string", "example": "1234567" },
+          "department": { "type": ["string", "null"], "example": "Engineering" },
+          "team": { "type": ["string", "null"], "example": "Platform" },
+          "location": { "type": ["string", "null"], "example": "Remote, EMEA" },
+          "allLocations": { "type": "array", "items": { "type": "string" }, "example": ["Remote, EMEA", "Remote, Americas"] },
+          "remote": { "type": ["boolean", "null"], "example": true },
+          "workplaceType": { "type": ["string", "null"], "example": "remote" },
+          "employmentType": { "type": ["string", "null"], "example": "Full-time" },
+          "compensation": { "type": ["string", "null"], "example": "$170,000 - $210,000" },
+          "description": { "type": ["string", "null"], "description": "Plain text, contact details removed. Only when requested.", "example": null },
+          "openRoles": { "type": "integer", "description": "Summaries only.", "example": 42 },
+          "newSinceLastRun": { "type": "integer", "description": "Summaries only.", "example": 3 },
+          "postedLast7Days": { "type": "integer", "description": "Summaries only.", "example": 5 },
+          "postedLast30Days": { "type": "integer", "description": "Summaries only.", "example": 14 },
+          "remoteShare": { "type": ["number", "null"], "description": "Summaries only. Share of roles marked remote, 0 to 1.", "example": 0.8 },
+          "topDepartments": { "type": "array", "items": { "type": "string" }, "example": ["Engineering (18)", "Sales (9)"] },
+          "topLocations": { "type": "array", "items": { "type": "string" }, "example": ["Remote, EMEA (12)", "Remote, Americas (10)"] },
+          "latestPostingAt": { "type": ["string", "null"], "example": "2026-12-14T09:00:00.000Z" }
+        }
+      }
+    },
+    "required": ["recordId", "signalType", "company", "title", "url", "observedAt", "isNew", "source", "details"]
+  },
   "views": {
     "postings": {
       "title": "Job postings",
@@ -21,6 +79,27 @@
           "eventDate": { "label": "Posted", "format": "date" },
           "isNew": { "label": "New", "format": "boolean" },
           "url": { "label": "Link", "format": "link" }
+        }
+      }
+    },
+    "summaries": {
+      "title": "Company summaries",
+      "transformation": {
+        "fields": ["company.name", "details.openRoles", "details.newSinceLastRun", "details.postedLast7Days", "details.postedLast30Days", "details.remoteShare", "details.topDepartments", "details.topLocations", "url"],
+        "flatten": ["company", "details"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company.name": { "label": "Company" },
+          "details.openRoles": { "label": "Open roles", "format": "number" },
+          "details.newSinceLastRun": { "label": "New", "format": "number" },
+          "details.postedLast7Days": { "label": "Last 7 days", "format": "number" },
+          "details.postedLast30Days": { "label": "Last 30 days", "format": "number" },
+          "details.remoteShare": { "label": "Remote share", "format": "number" },
+          "details.topDepartments": { "label": "Top teams", "format": "array" },
+          "details.topLocations": { "label": "Top locations", "format": "array" },
+          "url": { "label": "Job board", "format": "link" }
         }
       }
     }

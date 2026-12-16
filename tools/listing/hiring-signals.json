@@ -1,0 +1,31 @@
+{
+  "actorId": "mw9vnhNfhYuGH6gxf",
+  "logo": "docs/assets/hiring-signals-logo.png",
+  "fields": {
+    "title": "Hiring Signals by Company (Greenhouse, Lever, Ashby)",
+    "description": "Track who is hiring, for what, and where. Give company job board links or names; get clean job postings and per-company hiring summaries from public Greenhouse, Lever and Ashby job boards. Only-new mode for daily alerts to Sheets, Slack or n8n.",
+    "seoTitle": "Hiring Signals: Who Is Hiring, by Company",
+    "seoDescription": "Track job postings and hiring trends for any company on Greenhouse, Lever and Ashby. Clean records, only-new alerts and company summaries for sales teams.",
+    "actorPermissionLevel": "LIMITED_PERMISSIONS",
+    "defaultRunOptions": { "build": "latest", "timeoutSecs": 3600, "memoryMbytes": 256 }
+  },
+  "categories": [["JOBS", "LEAD_GENERATION", "BUSINESS"], ["JOBS", "BUSINESS"]],
+  "pricing": {
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingPerEvent": {
+      "actorChargeEvents": {
+        "posting": {
+          "eventTitle": "Job posting",
+          "eventDescription": "One job posting returned, with company, role, team, location, remote flag, pay when shown, date and link.",
+          "eventPriceUsd": 0.002
+        },
+        "company-summary": {
+          "eventTitle": "Company hiring summary",
+          "eventDescription": "One company summary: open roles, new since last run, roles posted in the last 7 and 30 days, top teams and locations.",
+          "eventPriceUsd": 0.003,
+          "isPrimaryEvent": true
+        }
+      }
+    }
+  }
+}
