@@ -93,9 +93,11 @@ function fakeApi(pages: Award[][], soleIds: string[] = []) {
       const body = JSON.parse(String(init?.body));
       calls.push({ body });
       if (body.filters.recipient_type_names) {
+        expect(body.fields).toContain(body.sort);
         const results = pages.flat().filter((a) => soleIds.includes(a.generated_internal_id) && body.filters.award_ids.includes(a['Award ID']));
         return Response.json({ results, page_metadata: { page: 1, hasNext: false } });
       }
+      expect(body.fields).toContain(body.sort);
       const results = pages[body.page - 1] ?? [];
       return Response.json({ results, page_metadata: { page: body.page, hasNext: body.page < pages.length } });
     },

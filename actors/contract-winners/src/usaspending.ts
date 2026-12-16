@@ -107,7 +107,7 @@ export async function soleProprietorIds(http: HttpClient, filters: Record<string
   if (!ids.length) return out;
   const f = { ...filters, award_ids: ids, recipient_type_names: ['sole_proprietorship'] };
   for (let page = 1; page <= 5; page++) {
-    const res = await http.postJson<SearchResponse>(SEARCH_URL, searchBody(f, page, PAGE_SIZE, ['Award ID', 'generated_internal_id']));
+    const res = await http.postJson<SearchResponse>(SEARCH_URL, searchBody(f, page, PAGE_SIZE, ['Award ID', 'generated_internal_id', 'Base Obligation Date']));
     for (const r of res?.results ?? []) out.add(r.generated_internal_id);
     if (!res?.page_metadata.hasNext) break;
   }

@@ -80,7 +80,8 @@ export class HttpClient {
         });
         if (res.status === 404) return null;
         if (res.ok) return (await res.json()) as T;
-        const err = new HttpError(`${method} ${url} -> ${res.status}`, res.status, url);
+        const detail = RETRY_STATUS.has(res.status) ? '' : (await res.text().catch(() => '')).slice(0, 300);
+        const err = new HttpError(`${method} ${url} -> ${res.status}${detail ? `: ${detail}` : ''}`, res.status, url);
         if (!RETRY_STATUS.has(res.status)) throw err;
         lastErr = err;
         await this.o.sleep(this.retryDelay(attempt, res.headers.get('retry-after')));
