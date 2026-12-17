@@ -1,0 +1,229 @@
+{
+  "name": "Daily new jobs from Greenhouse, Lever and Ashby career sites to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily new jobs from company career sites to Google Sheets\nEvery morning this asks the [Career Site Jobs Feed](https://apify.com/company-signals/career-site-jobs-feed) for jobs posted on Greenhouse, Lever and Ashby career sites that match your titles and locations, and adds only the ones you have not seen before to a Google Sheet.\n\nCost: $3 per 1,000 jobs returned, paid from your Apify account. `maxResults` caps it (200 jobs = $0.60 at most per run).",
+        "height": 300,
+        "width": 460
+      },
+      "id": "16847c20-b988-4532-8cab-16eccabf4cb0",
+      "name": "About this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -360
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Setup (5 minutes)\n**1. Edit the search**\nOpen *Find new jobs* and change `keywords`, `excludeKeywords`, `locations` and `remoteOnly` in the JSON body.\n\n**2. Connect Apify**\nOpen the Apify node, create a *Header Auth* credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations). New Apify accounts get free monthly credit.\n\n**3. Pick your sheet**\nCreate a sheet with a header row: title, company, locations, remote, compensation, postedDate, url, companyBoardUrl, ats. Choose it in *Add rows to Google Sheet*.\n\nKeep `onlyNew` on and one `stateKey` per search, so each job is sent once.",
+        "height": 420,
+        "width": 480,
+        "color": 5
+      },
+      "id": "fcbed7e1-706f-4ea8-99ac-70c92df30a59",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        420,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "922bb864-2822-4e13-9f53-bddf5b895e10",
+      "name": "Every day at 8:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/company-signals~career-site-jobs-feed/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keywords\": [\n    \"backend engineer\",\n    \"data engineer\"\n  ],\n  \"excludeKeywords\": [\n    \"intern\"\n  ],\n  \"locations\": [\n    \"Remote\"\n  ],\n  \"remoteOnly\": false,\n  \"postedWithinDays\": 3,\n  \"onlyNew\": true,\n  \"stateKey\": \"n8n-daily-alert\",\n  \"maxResults\": 200,\n  \"includeDescription\": false\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "5c2ca053-4fe5-49a3-86c4-547942ed1511",
+      "name": "Find new jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "afaeef4e-cba4-43c1-9a02-3e270aa22524",
+              "name": "title",
+              "value": "={{ String($json.title ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "46f72643-f520-43a6-88b4-71758ed4b4ff",
+              "name": "company",
+              "value": "={{ String($json.company ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "62d04790-f209-4ea6-8162-0f434cb02e36",
+              "name": "locations",
+              "value": "={{ String(($json.locations || []).join('; ') ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "a6c1964e-5c28-4cfd-8707-33f876321863",
+              "name": "remote",
+              "value": "={{ String($json.remote ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "8eef2c58-f7f2-473c-afe6-2dd20f244ea4",
+              "name": "compensation",
+              "value": "={{ String($json.compensation ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "fd2045ca-ce31-4ee0-9deb-f25fab728c82",
+              "name": "postedDate",
+              "value": "={{ String($json.postedDate ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "823d7b91-c5e5-425b-b57a-818f01d91417",
+              "name": "url",
+              "value": "={{ String($json.url ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "5c5b02f9-893c-4366-b564-b3d528b72ee8",
+              "name": "companyBoardUrl",
+              "value": "={{ String($json.companyBoardUrl ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "a796d242-68fc-4064-9c68-5c9121fb5e12",
+              "name": "ats",
+              "value": "={{ String($json.ats ?? '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bcc6e277-6189-486d-992a-c9a2c4677f08",
+      "name": "Keep sheet columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "1d849c6c-337c-4837-8d65-86d0613920ca",
+      "name": "Add rows to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Every day at 8:00": {
+      "main": [
+        [
+          {
+            "node": "Find new jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find new jobs": {
+      "main": [
+        [
+          {
+            "node": "Keep sheet columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep sheet columns": {
+      "main": [
+        [
+          {
+            "node": "Add rows to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

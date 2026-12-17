@@ -1,0 +1,223 @@
+{
+  "name": "Watch target companies for new job postings and log them to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Watch target accounts for new job postings\nEvery morning this checks the career sites of the companies on your list with [Hiring Signals](https://apify.com/company-signals/hiring-signals) and adds each new opening to a Google Sheet. A company hiring for a team is a buying signal for sales and recruiting outreach.\n\nCost: $0.002 per posting returned, paid from your Apify account. With `onlyNew` on you only pay for new postings after the first run.",
+        "height": 320,
+        "width": 460
+      },
+      "id": "70ac041b-ab57-4332-80de-2d3f697c25e3",
+      "name": "About this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -380
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Setup (5 minutes)\n**1. Add your companies**\nOpen *Check watchlist* and list career site links (boards.greenhouse.io/acme, jobs.lever.co/acme, jobs.ashbyhq.com/acme) or just board names. Narrow with `departments`, `keywords` or `locations`.\n\n**2. Connect Apify**\nOpen the Apify node, create a *Header Auth* credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations). New Apify accounts get free monthly credit.\n\n**3. Pick your sheet**\nCreate a sheet with a header row: company, title, department, location, remote, postedAt, url, ats. Choose it in *Add rows to Google Sheet*.\n\nThe first run returns every open matching role; later runs return only new ones.",
+        "height": 440,
+        "width": 480,
+        "color": 5
+      },
+      "id": "ba62bc80-c768-4f19-b010-95ab188a9586",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        420,
+        -440
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "0f36e8fb-b139-48c6-a57c-198526c98ca7",
+      "name": "Every day at 8:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/company-signals~hiring-signals/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\n    \"https://boards.greenhouse.io/gitlab\",\n    \"https://jobs.lever.co/palantir\",\n    \"https://jobs.ashbyhq.com/ramp\"\n  ],\n  \"keywords\": [],\n  \"departments\": [\n    \"Engineering\",\n    \"Sales\"\n  ],\n  \"locations\": [],\n  \"remoteOnly\": false,\n  \"postedWithinDays\": 0,\n  \"output\": \"postings\",\n  \"onlyNew\": true,\n  \"stateKey\": \"n8n-watchlist\",\n  \"includeDescription\": false,\n  \"maxPostingsPerCompany\": 0\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "fee7d3be-17df-4ee4-9f6e-dd6714e190b7",
+      "name": "Check watchlist",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2cc27a04-a961-4f56-93f3-f77630a8720c",
+              "name": "company",
+              "value": "={{ String($json.company.name ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "8dfb433f-087c-47ce-a862-bf0078abe3c5",
+              "name": "title",
+              "value": "={{ String($json.title ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "273c9a3d-a6cb-4954-850a-0b7785835ba2",
+              "name": "department",
+              "value": "={{ String($json.details.department ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "b46a4d5a-2c73-4da6-86c9-4169827fe592",
+              "name": "location",
+              "value": "={{ String($json.details.location ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "95b99154-bdbb-4691-bbeb-74e97fb5d531",
+              "name": "remote",
+              "value": "={{ String($json.details.remote ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "00638469-3def-4007-8b79-ca5568b64ae3",
+              "name": "postedAt",
+              "value": "={{ String($json.eventDate ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "49d63cc1-f7d2-4b1d-8daf-d68d59739534",
+              "name": "url",
+              "value": "={{ String($json.url ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "96b3b942-f4c9-4345-84b2-9d1455ac8cdf",
+              "name": "ats",
+              "value": "={{ String($json.details.ats ?? '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "faeb87c8-975b-47c5-9523-0fef5cf0ee4e",
+      "name": "Keep sheet columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "79870b90-72d8-435b-9fc4-ad2b15f4323e",
+      "name": "Add rows to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Every day at 8:00": {
+      "main": [
+        [
+          {
+            "node": "Check watchlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check watchlist": {
+      "main": [
+        [
+          {
+            "node": "Keep sheet columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep sheet columns": {
+      "main": [
+        [
+          {
+            "node": "Add rows to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
