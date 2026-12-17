@@ -1,0 +1,46 @@
+name: n8n-templates
+# Imports both n8n templates into a real n8n and runs them against the live tools.
+# Manual only. Runs are tiny (a few records each).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Install n8n
+        run: npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/n8n" n8n@latest && "$RUNNER_TEMP/n8n/node_modules/.bin/n8n" --version
+      - name: Import and run templates
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          N8N_USER_FOLDER: ${{ runner.temp }}/n8n-home
+          N8N_ENCRYPTION_KEY: ci-test-only
+          N8N_DIAGNOSTICS_ENABLED: 'false'
+          N8N_RUNNERS_ENABLED: 'false'
+          N8N_LOG_LEVEL: info
+        run: |
+          set -euo pipefail
+          N="$RUNNER_TEMP/n8n/node_modules/.bin/n8n"; W="$RUNNER_TEMP/wf"; mkdir -p "$W"
+          python3 - <<'PY' > "$W/cred.json"
+          import json, os
+          print(json.dumps([{"id": "apifyTest01", "name": "Apify token", "type": "httpHeaderAuth",
+                             "data": {"name": "Authorization", "value": "Bearer " + os.environ["APIFY_TOKEN"]}}]))
+          PY
+          "$N" import:credentials --input="$W/cred.json"
+          python3 tools/n8n-test/prep.py templates/n8n/jobs-feed-daily-to-sheets.json "$W/jf.json" jfTest01 "" \
+            '{"keywords":["engineer"],"locations":[],"excludeKeywords":[],"postedWithinDays":3,"maxResults":5,"onlyNew":false,"stateKey":"ci-n8n-test"}'
+          python3 tools/n8n-test/prep.py templates/n8n/hiring-signals-watchlist-to-sheets.json "$W/hs.json" hsTest01 "" \
+            '{"companies":["https://boards.greenhouse.io/gitlab"],"maxPostingsPerCompany":3,"onlyNew":false,"stateKey":"ci-n8n-test"}'
+          "$N" import:workflow --input="$W/jf.json"
+          "$N" import:workflow --input="$W/hs.json"
+          for t in templates/n8n/*.json; do python3 -c "import json,sys;print(json.dumps([json.load(open(sys.argv[1]))]))" "$t" > "$W/orig.json"; "$N" import:workflow --input="$W/orig.json"; done
+          "$N" execute --id=jfTest01 --rawOutput > "$W/jf.out" 2>&1 || { tail -40 "$W/jf.out"; exit 1; }
+          "$N" execute --id=hsTest01 --rawOutput > "$W/hs.out" 2>&1 || { tail -40 "$W/hs.out"; exit 1; }
+          echo "## Jobs Feed template"; python3 tools/n8n-test/check.py "$W/jf.out" title,company,locations,remote,compensation,postedDate,url,companyBoardUrl,ats
+          echo "## Hiring Signals template"; python3 tools/n8n-test/check.py "$W/hs.out" company,title,department,location,remote,postedAt,url,ats
+          rm -f "$W/cred.json"

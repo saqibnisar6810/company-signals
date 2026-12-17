@@ -18,7 +18,7 @@
     },
     {
       "parameters": {
-        "content": "## Setup (5 minutes)\n**1. Add your companies**\nOpen *Check watchlist* and list career site links (boards.greenhouse.io/acme, jobs.lever.co/acme, jobs.ashbyhq.com/acme) or just board names. Narrow with `departments`, `keywords` or `locations`.\n\n**2. Connect Apify**\nOpen the Apify node, create a *Header Auth* credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations). New Apify accounts get free monthly credit.\n\n**3. Pick your sheet**\nCreate a sheet with a header row: company, title, department, location, remote, postedAt, url, ats. Choose it in *Add rows to Google Sheet*.\n\nThe first run returns every open matching role; later runs return only new ones.",
+        "content": "## Setup (5 minutes)\n**1. Add your companies**\nOpen *Check watchlist* and list career site links (boards.greenhouse.io/acme, jobs.lever.co/acme, jobs.ashbyhq.com/acme) or just board names. Narrow with `keywords`, `departments` or `locations` (some boards leave department empty, so `keywords` is the safer filter). `maxPostingsPerCompany` caps the first run.\n\n**2. Connect Apify**\nOpen the Apify node, create a *Header Auth* credential: Name `Authorization`, Value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations). New Apify accounts get free monthly credit.\n\n**3. Pick your sheet**\nCreate a sheet with a header row: company, title, department, location, remote, postedAt, url, ats. Choose it in *Add rows to Google Sheet*.\n\nThe first run returns every open matching role; later runs return only new ones.",
         "height": 440,
         "width": 480,
         "color": 5
@@ -68,7 +68,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"companies\": [\n    \"https://boards.greenhouse.io/gitlab\",\n    \"https://jobs.lever.co/palantir\",\n    \"https://jobs.ashbyhq.com/ramp\"\n  ],\n  \"keywords\": [],\n  \"departments\": [\n    \"Engineering\",\n    \"Sales\"\n  ],\n  \"locations\": [],\n  \"remoteOnly\": false,\n  \"postedWithinDays\": 0,\n  \"output\": \"postings\",\n  \"onlyNew\": true,\n  \"stateKey\": \"n8n-watchlist\",\n  \"includeDescription\": false,\n  \"maxPostingsPerCompany\": 0\n}",
+        "jsonBody": "{\n  \"companies\": [\n    \"https://boards.greenhouse.io/gitlab\",\n    \"https://jobs.lever.co/palantir\",\n    \"https://jobs.ashbyhq.com/ramp\"\n  ],\n  \"keywords\": [],\n  \"departments\": [],\n  \"locations\": [],\n  \"remoteOnly\": false,\n  \"postedWithinDays\": 0,\n  \"output\": \"postings\",\n  \"onlyNew\": true,\n  \"stateKey\": \"n8n-watchlist\",\n  \"includeDescription\": false,\n  \"maxPostingsPerCompany\": 50\n}",
         "options": {
           "timeout": 300000
         }
