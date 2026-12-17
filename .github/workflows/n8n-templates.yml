@@ -33,9 +33,9 @@ jobs:
           PY
           "$N" import:credentials --input="$W/cred.json"
           python3 tools/n8n-test/prep.py templates/n8n/jobs-feed-daily-to-sheets.json "$W/jf.json" jfTest01 "" \
-            '{"keywords":["engineer"],"locations":[],"excludeKeywords":[],"postedWithinDays":3,"maxResults":5,"onlyNew":false,"stateKey":"ci-n8n-test"}'
+            "{\"keywords\":\"engineer\",\"locations\":\"\",\"excludeKeywords\":\"\",\"postedWithinDays\":3,\"maxResults\":5,\"stateKey\":\"ci-n8n-$GITHUB_RUN_ID\"}"
           python3 tools/n8n-test/prep.py templates/n8n/hiring-signals-watchlist-to-sheets.json "$W/hs.json" hsTest01 "" \
-            '{"companies":["https://boards.greenhouse.io/gitlab"],"maxPostingsPerCompany":3,"onlyNew":false,"stateKey":"ci-n8n-test"}'
+            "{\"companies\":\"https://boards.greenhouse.io/gitlab\",\"maxPostingsPerCompany\":3,\"stateKey\":\"ci-n8n-$GITHUB_RUN_ID\"}"
           "$N" import:workflow --input="$W/jf.json"
           "$N" import:workflow --input="$W/hs.json"
           for t in templates/n8n/*.json; do python3 -c "import json,sys;print(json.dumps([json.load(open(sys.argv[1]))]))" "$t" > "$W/orig.json"; "$N" import:workflow --input="$W/orig.json"; done

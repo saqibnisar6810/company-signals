@@ -18,7 +18,7 @@ for node, runs in res["runData"].items():
     rows = (r.get("data") or {}).get("main", [[]])[0]
     print(f"{node}: {r.get('executionStatus')}, {len(rows)} items")
     assert r.get("executionStatus") == "success", r.get("error")
-    if node == "Keep sheet columns":
+    if node == "Shape rows for the sheet":
         last_rows = [x["json"] for x in rows]
 assert last_rows, "no rows reached the sheet step"
 for row in last_rows:

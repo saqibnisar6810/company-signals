@@ -10,10 +10,14 @@ Two ready-to-import n8n workflows. Each one runs daily, calls the tool through A
 ## Use one
 
 1. In n8n: **Workflows > Import from File** (or paste the JSON onto the canvas).
-2. Follow the yellow Setup note: edit the search, add a Header Auth credential (`Authorization: Bearer <Apify token>`), pick your sheet.
+2. Follow the numbered notes: edit the settings node, add a Header Auth credential (`Authorization: Bearer <Apify token>`), pick your sheet.
 3. Run it once by hand, then turn the workflow on.
 
-They use only core n8n nodes (Schedule, HTTP Request, Edit Fields, Google Sheets), so they work on n8n Cloud and self-hosted without community nodes.
+They use only core n8n nodes (Schedule, Edit Fields, HTTP Request, Google Sheets), so they work on n8n Cloud and self-hosted without community nodes. Rows are matched on the job link, so a job is never added twice.
+
+## Testing
+
+`.github/workflows/n8n-templates.yml` (run by hand) installs the latest n8n, imports both templates and runs them against the live tools with a few records each. The Google Sheets step is left out of that run because it needs a Google sign-in.
 
 ## Submitting to the n8n template gallery
 
