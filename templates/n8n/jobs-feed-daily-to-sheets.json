@@ -7,7 +7,7 @@
         "height": 560,
         "width": 400
       },
-      "id": "2719865e-a5d1-4edd-8a0f-571bf23dd1f1",
+      "id": "196f9035-3df3-4ce3-88af-01a43de9b730",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -23,7 +23,7 @@
         "width": 460,
         "color": 7
       },
-      "id": "3669b2ee-e2a9-4290-87cd-15947eb55db9",
+      "id": "7e77de3a-d08b-4c41-9d71-7389ccc056dd",
       "name": "Step 1",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -39,7 +39,7 @@
         "width": 340,
         "color": 7
       },
-      "id": "d970b532-0d44-4764-a84e-ca1dde222109",
+      "id": "f9d5ceab-ba9d-43af-9841-5d90c732f065",
       "name": "Step 2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -50,12 +50,12 @@
     },
     {
       "parameters": {
-        "content": "## 3. Write to Google Sheets\nCreate a sheet whose first row has these headers:\n`title, company, locations, remote, compensation, postedDate, url, companyBoardUrl, ats`\n\nConnect your Google account and pick the sheet in the last node. Rows are matched on `url`.",
+        "content": "## 3. Write to Google Sheets\nCreate an empty Google Sheet, connect your Google account and pick the sheet in the last node.\n\nThe first run adds the header row (`title, company, locations, remote, compensation, postedDate, url, companyBoardUrl, ats`). Rows are matched on `url`: a job that is already there is updated, never added twice.",
         "height": 280,
         "width": 400,
         "color": 7
       },
-      "id": "2c0f2f02-adb0-4502-8e05-7b3c5926db1d",
+      "id": "800cc80d-d133-42ac-ad7b-3bca1a8a6e3a",
       "name": "Step 3",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -74,7 +74,7 @@
           ]
         }
       },
-      "id": "c57da2a2-cbd6-4842-afcd-b717efb71f8b",
+      "id": "9f458b90-38a8-4108-929e-fd2b59b380c3",
       "name": "Every day at 8:00",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -88,43 +88,43 @@
         "assignments": {
           "assignments": [
             {
-              "id": "7d447b36-0de5-40af-a3c5-f78e221f4b8b",
+              "id": "106d597a-2956-4e75-83d8-1922f0ea1dc6",
               "name": "keywords",
               "value": "backend engineer, data engineer",
               "type": "string"
             },
             {
-              "id": "8a43c31d-3bc4-48ad-b915-6be3c5c72df5",
+              "id": "56a59fb2-bc22-491c-8464-da72df6a32fa",
               "name": "excludeKeywords",
               "value": "intern",
               "type": "string"
             },
             {
-              "id": "136fd09a-1996-4040-b99d-8a5675136e61",
+              "id": "b316a0f9-c578-428b-a133-b3629eb78dfd",
               "name": "locations",
               "value": "Remote",
               "type": "string"
             },
             {
-              "id": "eca310d9-b611-4ee1-8a64-491be7829737",
+              "id": "ad67c7da-baef-4ae7-a0c8-7893fe2f5bb8",
               "name": "remoteOnly",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "389d7b2e-2543-4f4f-8250-1f8c6b4f6941",
+              "id": "4cd9dd89-4ab5-422d-9a64-5aa94a259fca",
               "name": "postedWithinDays",
               "value": 3,
               "type": "number"
             },
             {
-              "id": "d79f416f-dc3d-41cc-a342-e993e4080762",
+              "id": "5d6f782b-57b1-43a2-ba53-4d35889fc10e",
               "name": "maxResults",
               "value": 200,
               "type": "number"
             },
             {
-              "id": "db060d0b-e13a-4692-b94d-bb7f99aca9bf",
+              "id": "93a42156-3385-4176-b648-17bcd32c6a2f",
               "name": "stateKey",
               "value": "n8n-daily-alert",
               "type": "string"
@@ -133,7 +133,7 @@
         },
         "options": {}
       },
-      "id": "c6ec5d46-12b3-42a7-b193-2bad09b1fcf6",
+      "id": "b522cff1-cc64-4fd6-b175-8dc40f94501e",
       "name": "Search settings",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -164,7 +164,7 @@
           "timeout": 300000
         }
       },
-      "id": "d36bd875-734e-40ec-8b5c-a5171bc2d7c8",
+      "id": "d399c036-22b7-462e-85ce-588427f917aa",
       "name": "Find new jobs on Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -178,55 +178,55 @@
         "assignments": {
           "assignments": [
             {
-              "id": "857c8376-9af1-41ef-b0ad-051624de1c5a",
+              "id": "d64bb04a-3e08-4dcd-a7df-b8f17b28d959",
               "name": "title",
               "value": "={{ String($json.title ?? '') }}",
               "type": "string"
             },
             {
-              "id": "26958cd6-ee4c-4dc4-8ff5-a709876bb2e2",
+              "id": "ca7fffda-89b9-48c2-801c-92fda3c5647a",
               "name": "company",
               "value": "={{ String($json.company ?? '') }}",
               "type": "string"
             },
             {
-              "id": "c060059b-3a08-48ad-8e95-75b77e8cb3f0",
+              "id": "b8119d76-f801-4884-8da6-cd64379cdf2a",
               "name": "locations",
               "value": "={{ ($json.locations || []).join('; ') }}",
               "type": "string"
             },
             {
-              "id": "4d31eb84-65b6-42ac-9839-e29a6a7ef4cb",
+              "id": "3063311a-998d-4040-8d73-7e83b0f90fbf",
               "name": "remote",
               "value": "={{ String($json.remote ?? '') }}",
               "type": "string"
             },
             {
-              "id": "9e577245-7a63-4c0b-a782-f3be3fdb2da7",
+              "id": "532c0049-5f6b-4fbd-add1-25212e33971b",
               "name": "compensation",
               "value": "={{ String($json.compensation ?? '') }}",
               "type": "string"
             },
             {
-              "id": "4424f775-5a9a-4ad9-8d6f-81e022f448eb",
+              "id": "e8ef21fd-22f5-4766-ac1e-d0b09cc1460d",
               "name": "postedDate",
               "value": "={{ String($json.postedDate ?? '') }}",
               "type": "string"
             },
             {
-              "id": "6572bc4e-8168-443e-980b-2f1e4607ba59",
+              "id": "921cd3ef-18a2-4239-8f0f-21b071a63472",
               "name": "url",
               "value": "={{ String($json.url ?? '') }}",
               "type": "string"
             },
             {
-              "id": "2c0f77e5-0299-47cb-9053-870ea4bbfbed",
+              "id": "e4570c5d-1dd9-4636-bb81-3bb644508cab",
               "name": "companyBoardUrl",
               "value": "={{ String($json.companyBoardUrl ?? '') }}",
               "type": "string"
             },
             {
-              "id": "04073ea6-07b3-448d-8204-cb19583fd597",
+              "id": "487d2e6c-0e8e-48cc-a6db-7283717c8e1c",
               "name": "ats",
               "value": "={{ String($json.ats ?? '') }}",
               "type": "string"
@@ -235,7 +235,7 @@
         },
         "options": {}
       },
-      "id": "ac97560b-07f9-4365-b398-a052d275df2d",
+      "id": "dbc29672-0812-4ef3-ab58-9cf097999ac0",
       "name": "Shape rows for the sheet",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -267,7 +267,7 @@
         },
         "options": {}
       },
-      "id": "5b47d60b-3324-429d-89d6-9671957f442a",
+      "id": "3cf388b9-401e-4af9-9181-74eaf8640c8f",
       "name": "Add or update rows in Google Sheet",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,

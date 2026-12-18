@@ -7,7 +7,7 @@
         "height": 600,
         "width": 400
       },
-      "id": "73098c84-ccea-48b1-83c9-9e92f891f9fb",
+      "id": "a7445445-14e7-4a92-ba1a-d72cdaa041c7",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -23,7 +23,7 @@
         "width": 460,
         "color": 7
       },
-      "id": "f0c74fc2-43f5-487a-9ac2-1d5f537e0987",
+      "id": "6b4438d0-292b-43bb-b755-22bb0942875d",
       "name": "Step 1",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -39,7 +39,7 @@
         "width": 340,
         "color": 7
       },
-      "id": "d209c458-bb1b-4fbc-9e7d-951ff0e470ae",
+      "id": "3e175b17-127b-4452-a938-21ef07b5e3bf",
       "name": "Step 2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -50,12 +50,12 @@
     },
     {
       "parameters": {
-        "content": "## 3. Write to Google Sheets\nCreate a sheet whose first row has these headers:\n`company, title, department, location, remote, postedAt, url, ats`\n\nConnect your Google account and pick the sheet in the last node. Rows are matched on `url`.",
+        "content": "## 3. Write to Google Sheets\nCreate an empty Google Sheet, connect your Google account and pick the sheet in the last node.\n\nThe first run adds the header row (`company, title, department, location, remote, postedAt, url, ats`). Rows are matched on `url`: a posting that is already there is updated, never added twice.",
         "height": 300,
         "width": 400,
         "color": 7
       },
-      "id": "090b46dd-312e-40e2-9d7f-3f20684eeda1",
+      "id": "10920808-a6ec-4816-aeb5-962f16dad15b",
       "name": "Step 3",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -74,7 +74,7 @@
           ]
         }
       },
-      "id": "53cb5b57-1822-4e51-aab3-60cb81542881",
+      "id": "402055de-edee-424a-9cab-cff7415d4b9b",
       "name": "Every day at 8:00",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -88,43 +88,43 @@
         "assignments": {
           "assignments": [
             {
-              "id": "d5318768-ac0b-444b-b3c5-8db2b8bd6654",
+              "id": "87dd32e1-fc28-4cfe-85ea-66d96cede5f3",
               "name": "companies",
               "value": "https://boards.greenhouse.io/gitlab\nhttps://jobs.lever.co/palantir\nhttps://jobs.ashbyhq.com/ramp",
               "type": "string"
             },
             {
-              "id": "60b718d7-04f6-46a6-b4df-9e95140b31b2",
+              "id": "0037d96d-4d50-4334-850f-4f4c4c93d33f",
               "name": "keywords",
               "value": "",
               "type": "string"
             },
             {
-              "id": "78af096b-c3f0-4e0f-9741-5fd61c09f350",
+              "id": "7e5e2d3b-a74c-460b-af69-de65d18c3e7c",
               "name": "departments",
               "value": "",
               "type": "string"
             },
             {
-              "id": "d6c4f40d-d603-4b76-9700-8c96a1fb1873",
+              "id": "87b81122-0b54-4491-b672-b3e5bab0d33f",
               "name": "locations",
               "value": "",
               "type": "string"
             },
             {
-              "id": "072e219b-00e2-4aa1-ae8f-29d2e6c631cb",
+              "id": "46f0f34c-18cd-486b-a66e-5279e675d6db",
               "name": "remoteOnly",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "30462802-4147-4918-aa38-f11e480d8749",
+              "id": "9f440f90-69bf-4b60-84f5-9ba6df7ae9e0",
               "name": "maxPostingsPerCompany",
               "value": 50,
               "type": "number"
             },
             {
-              "id": "6c749ecf-9c42-468c-b621-d72bb9b8cec8",
+              "id": "6c7187f9-9296-4832-87ee-ca282934ce99",
               "name": "stateKey",
               "value": "n8n-watchlist",
               "type": "string"
@@ -133,7 +133,7 @@
         },
         "options": {}
       },
-      "id": "3bf47a69-00e5-4c3b-9c87-b325d35d964e",
+      "id": "5a5a0017-41b1-4852-a924-725e95eafdcb",
       "name": "Watchlist settings",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -164,7 +164,7 @@
           "timeout": 300000
         }
       },
-      "id": "beb7d68b-5288-4217-a501-ba464a64301a",
+      "id": "758a621c-da45-40f9-8e2f-f417d1bae56d",
       "name": "Check watchlist on Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -178,49 +178,49 @@
         "assignments": {
           "assignments": [
             {
-              "id": "54960ed6-51d0-45f8-b4dd-8f422f9ce4af",
+              "id": "cfc53303-a9cd-4ed1-b7b4-57b20f0f4af3",
               "name": "company",
               "value": "={{ String($json.company?.name ?? '') }}",
               "type": "string"
             },
             {
-              "id": "47a8a6b9-08d9-4403-8b42-34f0c968cb7a",
+              "id": "e2584495-294d-4aa0-84ce-7de479eda316",
               "name": "title",
               "value": "={{ String($json.title ?? '') }}",
               "type": "string"
             },
             {
-              "id": "d337cab5-4ef8-4171-93b9-dabb618b583b",
+              "id": "dd4ba5ff-a2f9-4be6-a841-173dd6eaee0d",
               "name": "department",
               "value": "={{ String($json.details?.department ?? '') }}",
               "type": "string"
             },
             {
-              "id": "7640065f-e986-4794-a397-3859a5fb2933",
+              "id": "c5c7c282-e716-4a39-a0fc-88e2df4f5811",
               "name": "location",
               "value": "={{ String($json.details?.location ?? '') }}",
               "type": "string"
             },
             {
-              "id": "16bbb39f-be5a-4ef6-8a68-56ab004a0edb",
+              "id": "355800ee-9247-4952-a980-90d5bac690ad",
               "name": "remote",
               "value": "={{ String($json.details?.remote ?? '') }}",
               "type": "string"
             },
             {
-              "id": "213ca4c4-b1ca-45d2-83b5-0cb0028390bf",
+              "id": "c59d41bb-dd33-48fa-a145-cfac9d72abfc",
               "name": "postedAt",
               "value": "={{ String($json.eventDate ?? '') }}",
               "type": "string"
             },
             {
-              "id": "2b30eaf8-1b15-4011-ab1e-a150d4d1a095",
+              "id": "fecf3d5c-acc9-4b88-b281-49fee6eac66e",
               "name": "url",
               "value": "={{ String($json.url ?? '') }}",
               "type": "string"
             },
             {
-              "id": "db94618e-9f48-43c7-a72e-7bd2f220488a",
+              "id": "8571e49c-15d4-4ca5-81cd-02a9837f8807",
               "name": "ats",
               "value": "={{ String($json.details?.ats ?? '') }}",
               "type": "string"
@@ -229,7 +229,7 @@
         },
         "options": {}
       },
-      "id": "b0b4675f-b6c5-4e29-adc6-295f2e3a4639",
+      "id": "b1ad7d06-b01e-4c6c-8192-902edc9b651b",
       "name": "Shape rows for the sheet",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -261,7 +261,7 @@
         },
         "options": {}
       },
-      "id": "3c40e071-a437-494a-8dbc-1568dde24c44",
+      "id": "ff336c93-d495-4e72-b7d7-d4a82999d731",
       "name": "Add or update rows in Google Sheet",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
