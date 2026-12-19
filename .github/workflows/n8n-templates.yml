@@ -1,5 +1,6 @@
 name: n8n-templates
-# Imports both n8n templates into a real n8n and runs them against the live tools.
+# Imports the n8n templates into a real n8n and runs them against the live tools.
+# The AI job matcher uses local stand-ins for OpenAI, Google Sheets and Gmail, so it needs no keys or accounts.
 # Manual only. Runs are tiny (a few records each).
 on:
   workflow_dispatch:
@@ -44,3 +45,41 @@ jobs:
           echo "## Jobs Feed template"; python3 tools/n8n-test/check.py "$W/jf.out" title,company,locations,remote,compensation,postedDate,url,companyBoardUrl,ats
           echo "## Hiring Signals template"; python3 tools/n8n-test/check.py "$W/hs.out" company,title,department,location,remote,postedAt,url,ats
           rm -f "$W/cred.json"
+      - name: AI job matcher (live Jobs Feed; stand-in AI, Sheets and Gmail)
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          N8N_USER_FOLDER: ${{ runner.temp }}/n8n-home
+          N8N_ENCRYPTION_KEY: ci-test-only
+          N8N_DIAGNOSTICS_ENABLED: 'false'
+          N8N_RUNNERS_ENABLED: 'false'
+          N8N_LOG_LEVEL: info
+        run: |
+          set -euo pipefail
+          N="$RUNNER_TEMP/n8n/node_modules/.bin/n8n"; W="$RUNNER_TEMP/ai"; G="$W/google"; mkdir -p "$G"
+          # Local stand-ins: a CA and a cert for the Google hosts, then the Google and OpenAI mocks.
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout "$G/ca.key" -out "$G/ca.crt" -days 1 -subj "/CN=ci-mock-ca" 2>/dev/null
+          openssl req -newkey rsa:2048 -nodes -keyout "$G/srv.key" -out "$G/srv.csr" -subj "/CN=googleapis-mock" 2>/dev/null
+          echo "subjectAltName=DNS:sheets.googleapis.com,DNS:oauth2.googleapis.com,DNS:gmail.googleapis.com,DNS:www.googleapis.com" > "$G/san.ext"
+          openssl x509 -req -in "$G/srv.csr" -CA "$G/ca.crt" -CAkey "$G/ca.key" -CAcreateserial -days 1 -extfile "$G/san.ext" -out "$G/srv.crt" 2>/dev/null
+          echo "127.0.0.1 sheets.googleapis.com oauth2.googleapis.com gmail.googleapis.com www.googleapis.com" | sudo tee -a /etc/hosts > /dev/null
+          sudo GMOCK_DIR="$G" "$(command -v node)" tools/n8n-test/google-mock.mjs > "$W/gmock.log" 2>&1 &
+          OPENAI_MOCK_DIR="$W" node tools/n8n-test/openai-mock.mjs > "$W/openai-mock.log" 2>&1 &
+          sleep 2
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$G/sa.key" 2>/dev/null
+          python3 - "$G/sa.key" <<'PY' > "$W/cred.json"
+          import json, os, sys
+          print(json.dumps([
+            {"id": "apifyTest01", "name": "Apify token", "type": "httpHeaderAuth",
+             "data": {"name": "Authorization", "value": "Bearer " + os.environ["APIFY_TOKEN"]}},
+            {"id": "openAiTest01", "name": "OpenAI test", "type": "openAiApi",
+             "data": {"apiKey": "sk-mock", "url": "http://127.0.0.1:8098/v1", "header": False}},
+            {"id": "gsaTest01", "name": "Google test", "type": "googleApi",
+             "data": {"email": "ci@mock-project.iam.gserviceaccount.com", "privateKey": open(sys.argv[1]).read()}}]))
+          PY
+          "$N" import:credentials --input="$W/cred.json"; rm -f "$W/cred.json"
+          LIVE_APIFY=1 python3 tools/n8n-test/prep-mocked.py templates/n8n/jobs-feed-ai-job-matcher.json "$W/ai.json" aiTest01 \
+            "{\"keywords\":\"senior engineer\",\"locations\":\"\",\"excludeKeywords\":\"\",\"postedWithinDays\":3,\"maxResults\":5,\"minScore\":7,\"emailTo\":\"ci@example.com\",\"stateKey\":\"ci-ai-$GITHUB_RUN_ID\"}"
+          "$N" import:workflow --input="$W/ai.json"
+          NODE_EXTRA_CA_CERTS="$G/ca.crt" "$N" execute --id=aiTest01 --rawOutput > "$W/ai.out" 2>&1 || { tail -60 "$W/ai.out"; tail -20 "$G/requests.log" || true; exit 1; }
+          echo "## AI job matcher"; python3 tools/n8n-test/check-matcher.py "$W/ai.out" "$G" 7
+          echo "## Prompt sent to the model (first job)"; head -1 "$W/openai.log" | python3 -c "import json,sys;m=json.loads(sys.stdin.read())['body']['messages'];print(m[-1]['content'][:1200])"

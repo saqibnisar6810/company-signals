@@ -1,0 +1,638 @@
+{
+  "name": "AI job matcher: score new career-site jobs against your profile, log to Sheets, email the best",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# AI job matcher: daily new career-site jobs scored against your profile\n\nEvery morning this finds jobs posted on company career sites (**Greenhouse, Lever and Ashby**) since the last run, has an AI model score each one against your profile, logs every job with its score to Google Sheets, and emails you only the good matches.\n\nJobs come straight from employers' own career sites, so there are no reposts or recruiter spam, and each job is returned once.\n\n**How it works**\n1. A schedule starts the run each day.\n2. *Your settings* holds the search, your profile, the score cut-off and your email.\n3. The [Career Site Jobs Feed](https://apify.com/company-signals/career-site-jobs-feed) on Apify returns new matching jobs with their full description.\n4. An AI model scores each job from 1 to 10 with a one-line reason.\n5. Every scored job is added to the sheet (matched on the job link, so no duplicates).\n6. Jobs at or above your cut-off are sorted and sent to you in one email. No email on days with no match.\n\n**You need:** Apify (pay per result: $3 per 1,000 jobs), an OpenAI API key (or swap in another chat model), Google Sheets and Gmail.\n\n**Cost control:** `maxResults` caps both the Apify cost and the number of AI calls per run.",
+        "height": 760,
+        "width": 440
+      },
+      "id": "e6ad9eff-256e-4846-bb26-59c095c1ab7d",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Your settings\n- `keywords`, `excludeKeywords`, `locations`: comma separated\n- `remoteOnly`, `postedWithinDays` (first run only)\n- `maxResults`: most jobs scored per run\n- `profile`: a few lines on your skills, level, where you can work and what you rule out. The better this is, the better the scores.\n- `minScore`: lowest score that gets emailed (7 is a good start)\n- `emailTo`: where the digest goes\n- `stateKey`: a name for this search; use a new one per copy",
+        "height": 340,
+        "width": 440,
+        "color": 7
+      },
+      "id": "0bcd7dcc-db19-455f-9872-016c111ad4c9",
+      "name": "Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Get new jobs from Apify\nCalls Apify's API and waits for the results.\n\n**Credential:** a *Header Auth* credential with Name `Authorization` and Value `Bearer <your Apify API token>` (Apify Console > Settings > API & Integrations).\n\nIf there are no new jobs, the workflow stops here.",
+        "height": 340,
+        "width": 360,
+        "color": 7
+      },
+      "id": "a900df2b-6c96-4d41-ba5a-b08bbd9aec61",
+      "name": "Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        440,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Score each job with AI\nConnect an OpenAI credential to the chat model. Any chat model node works in its place (Anthropic, Gemini, Ollama).\n\nThe structured output parser makes the model return a number and a reason. Edit the system message to change what counts as a good fit.",
+        "height": 340,
+        "width": 380,
+        "color": 7
+      },
+      "id": "f76d2264-6bf8-4eb5-b7e7-8db5557d8e6b",
+      "name": "Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        840,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Log and email\n**Sheet:** create an empty Google Sheet, connect Google and pick it. The first run adds the header row (`score, title, company, locations, remote, compensation, postedDate, reason, url, ats`).\n\n**Email:** connect Gmail. Only jobs scoring `minScore` or more are sent, best first.",
+        "height": 340,
+        "width": 420,
+        "color": 7
+      },
+      "id": "87afdd7a-cb59-444f-8e0b-bec6ca3d8409",
+      "name": "Step 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1260,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "3d992eeb-e971-49ff-867d-b7dd954f5d0a",
+      "name": "Every day at 8:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "70378767-2c7b-4da1-8b58-485e7ad6bc39",
+              "name": "keywords",
+              "value": "backend engineer, platform engineer",
+              "type": "string"
+            },
+            {
+              "id": "d29ce352-a1e7-4049-8859-b8ef8de7bbf7",
+              "name": "excludeKeywords",
+              "value": "intern, junior",
+              "type": "string"
+            },
+            {
+              "id": "ca66d330-8a45-4731-a9cb-bf1652d2c3cb",
+              "name": "locations",
+              "value": "Remote",
+              "type": "string"
+            },
+            {
+              "id": "d2c3e282-c6af-4040-973e-f05f2ba074a2",
+              "name": "remoteOnly",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "6ebb2e4f-3691-4278-9a4f-5530094b623d",
+              "name": "postedWithinDays",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "894307f8-0398-4fc7-aed6-79b0b2955f56",
+              "name": "maxResults",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "15e23fa2-0d70-4c75-ba53-7814d7dde711",
+              "name": "profile",
+              "value": "Senior backend engineer with 6 years of Python, Go, PostgreSQL and AWS. Looking for remote roles at product companies, open to candidates in Europe. Not interested in gambling or crypto companies, or roles that need a security clearance.",
+              "type": "string"
+            },
+            {
+              "id": "bea6cf1f-5b73-49d7-9983-7dc07e69294d",
+              "name": "minScore",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "1810216b-5654-460c-85bc-22a2768f607c",
+              "name": "emailTo",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "6dc90453-fb3c-455c-a1fd-cb5d98f21f86",
+              "name": "stateKey",
+              "value": "n8n-ai-job-matcher",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b6e4e16b-6861-4096-9365-f322ff568d8d",
+      "name": "Your settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/company-signals~career-site-jobs-feed/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "280"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  keywords: String($json.keywords ?? '').split(/[,\\n]/).map(s => s.trim()).filter(Boolean),\n  excludeKeywords: String($json.excludeKeywords ?? '').split(/[,\\n]/).map(s => s.trim()).filter(Boolean),\n  locations: String($json.locations ?? '').split(/[,\\n]/).map(s => s.trim()).filter(Boolean),\n  remoteOnly: $json.remoteOnly === true,\n  postedWithinDays: Number($json.postedWithinDays) || 3,\n  maxResults: Number($json.maxResults) || 30,\n  includeDescription: true,\n  onlyNew: true,\n  stateKey: $json.stateKey || 'n8n-ai-job-matcher'\n}) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "9888572f-f71f-4f75-b432-dfbe8e72bd66",
+      "name": "Get new jobs from Apify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06b2c33e-f493-4756-91fd-e2b34f48bbb8",
+              "name": "title",
+              "value": "={{ String($json.title ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "8cd83c77-22ef-4eeb-b378-f590179bf61a",
+              "name": "company",
+              "value": "={{ String($json.company ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "530ad069-d66c-49f1-8dda-a4f41038247e",
+              "name": "locations",
+              "value": "={{ ($json.locations || []).join('; ') }}",
+              "type": "string"
+            },
+            {
+              "id": "beb1e84d-d1bb-45fb-b73d-800f01188902",
+              "name": "remote",
+              "value": "={{ String($json.remote ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "2590c070-c653-4d9b-84dd-57f7a90aa7be",
+              "name": "compensation",
+              "value": "={{ String($json.compensation ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "a97c974b-6ebf-44e6-87a4-51f6c75c197f",
+              "name": "postedDate",
+              "value": "={{ String($json.postedDate ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "44b5d39b-31e0-45f6-b34c-cce69de3ffc6",
+              "name": "url",
+              "value": "={{ String($json.url ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "7d7340f3-757f-4533-a9ea-e595fc4acef6",
+              "name": "ats",
+              "value": "={{ String($json.ats ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "1054681f-fcda-4288-8c00-fb82f31552ee",
+              "name": "description",
+              "value": "={{ String($json.description ?? '').slice(0, 6000) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "564fdf44-59cc-4408-bc30-d25cfc461c9b",
+      "name": "Prepare each job for AI",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        700,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Candidate profile:\n{{ $('Your settings').first().json.profile }}\n\nJob:\nTitle: {{ $json.title }}\nCompany: {{ $json.company }}\nLocations: {{ $json.locations }}\nRemote: {{ $json.remote }}\nPay: {{ $json.compensation || 'not listed' }}\n\nDescription:\n{{ $json.description || 'No description available. Judge from the title and location only.' }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "You screen job postings for one candidate. Score how well each job fits the candidate profile from 1 (no fit) to 10 (excellent fit). Weigh, in this order: anything the profile rules out, location and remote rules (if the posting excludes where the candidate can work, score 3 or lower), role and seniority, then required skills. Be strict: give 8 or more only when you would tell the candidate to apply today. The reason is one short sentence naming the deciding factor."
+            }
+          ]
+        }
+      },
+      "id": "0ee170bb-1ae3-45bb-8b47-77dcc8b0859e",
+      "name": "Score job against your profile",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        940,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "id": "b634a461-8acc-4c50-a586-11681668a604",
+      "name": "OpenAI chat model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        880,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"score\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 10,\n      \"description\": \"Fit from 1 (none) to 10 (excellent)\"\n    },\n    \"reason\": {\n      \"type\": \"string\",\n      \"description\": \"One short sentence naming the deciding factor\"\n    }\n  },\n  \"required\": [\n    \"score\",\n    \"reason\"\n  ]\n}"
+      },
+      "id": "cc79a084-dc61-44fb-8785-289c3f152dd5",
+      "name": "Score and reason format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1060,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "231eed32-ba5e-4f32-943f-9173fa385944",
+              "name": "score",
+              "value": "={{ Number($json.output?.score ?? 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "4540f946-e24b-46dd-bf78-b1384dad7b22",
+              "name": "title",
+              "value": "={{ String($('Prepare each job for AI').item.json.title ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "ed8695dc-33d3-4dbd-8438-b27b639f554c",
+              "name": "company",
+              "value": "={{ String($('Prepare each job for AI').item.json.company ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "27310833-de91-49a8-a4fe-45316abd2734",
+              "name": "locations",
+              "value": "={{ String($('Prepare each job for AI').item.json.locations ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "abfd486c-8e4c-4742-bc6e-3d8a0950c5e6",
+              "name": "remote",
+              "value": "={{ String($('Prepare each job for AI').item.json.remote ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "b522b597-8dc3-4f2f-9198-eb6c47e43b1a",
+              "name": "compensation",
+              "value": "={{ String($('Prepare each job for AI').item.json.compensation ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "226429b3-6518-461b-ba03-16a281343b56",
+              "name": "postedDate",
+              "value": "={{ String($('Prepare each job for AI').item.json.postedDate ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "ed6db7fd-f50e-4a92-aa97-50b17598437d",
+              "name": "reason",
+              "value": "={{ String($json.output?.reason ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "8534b597-57e3-41aa-9031-04abd7879dee",
+              "name": "url",
+              "value": "={{ String($('Prepare each job for AI').item.json.url ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "44c818c9-f421-4617-8d8b-d11f7921437b",
+              "name": "ats",
+              "value": "={{ String($('Prepare each job for AI').item.json.ats ?? '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dfb89f65-3c86-48cb-ab0f-82728c9e3262",
+      "name": "Shape rows for the sheet",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1260,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "url"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "0d3742e8-00bf-4873-82f5-9e022c3d5cba",
+      "name": "Add or update rows in Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0a537240-a306-4fd4-9933-c3cbe5419146",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": "={{ Number($('Your settings').first().json.minScore) || 7 }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "018938d6-b923-4af3-ab58-d575c348c757",
+      "name": "Keep good matches",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1500,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds one email from the jobs that passed the score filter, best first.\nconst jobs = $input.all().map(i => i.json).sort((a, b) => Number(b.score) - Number(a.score));\nconst esc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst rows = jobs.map(j => `\n  <tr>\n    <td style=\"padding:8px;border-bottom:1px solid #eee;font-weight:bold;\">${esc(j.score)}/10</td>\n    <td style=\"padding:8px;border-bottom:1px solid #eee;\">\n      <a href=\"${esc(j.url)}\">${esc(j.title)}</a> at ${esc(j.company)}<br>\n      <small>${esc(j.locations)}${j.compensation ? ' \u00b7 ' + esc(j.compensation) : ''}</small><br>\n      <small style=\"color:#555;\">${esc(j.reason)}</small>\n    </td>\n  </tr>`).join('');\nreturn [{ json: {\n  subject: `${jobs.length} new job ${jobs.length === 1 ? 'match' : 'matches'} for you`,\n  html: `<p>New jobs from company career sites that fit your profile:</p><table style=\"border-collapse:collapse;\">${rows}</table>`,\n  count: jobs.length,\n} }];"
+      },
+      "id": "33c2c32c-10c7-4606-87f1-d55bec24d73a",
+      "name": "Build the email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1720,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Your settings').first().json.emailTo }}",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "dcc83e78-8d11-43c7-bccb-fdc6d23f5c9b",
+      "name": "Email me the matches",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1940,
+        220
+      ],
+      "webhookId": "f4fd3cf6-d2b6-4d1c-b5db-a8776da4f004"
+    }
+  ],
+  "connections": {
+    "Every day at 8:00": {
+      "main": [
+        [
+          {
+            "node": "Your settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your settings": {
+      "main": [
+        [
+          {
+            "node": "Get new jobs from Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get new jobs from Apify": {
+      "main": [
+        [
+          {
+            "node": "Prepare each job for AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare each job for AI": {
+      "main": [
+        [
+          {
+            "node": "Score job against your profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score job against your profile": {
+      "main": [
+        [
+          {
+            "node": "Shape rows for the sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shape rows for the sheet": {
+      "main": [
+        [
+          {
+            "node": "Add or update rows in Google Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Keep good matches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep good matches": {
+      "main": [
+        [
+          {
+            "node": "Build the email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the email": {
+      "main": [
+        [
+          {
+            "node": "Email me the matches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI chat model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Score job against your profile",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score and reason format": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Score job against your profile",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

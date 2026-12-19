@@ -1,7 +1,7 @@
-// Minimal in-memory Google Sheets API v4 + OAuth token endpoint, for testing n8n's Google Sheets node.
+// Minimal in-memory Google Sheets API v4, Gmail send and OAuth token endpoint, for testing n8n's Google nodes.
 import https from 'node:https'; import fs from 'node:fs';
-// Map sheets.googleapis.com and oauth2.googleapis.com to 127.0.0.1 and trust DIR/ca.crt (NODE_EXTRA_CA_CERTS).
-// DIR holds srv.key/srv.crt (cert for both hosts), sheet.json (the sheet) and requests.log.
+// Map sheets.googleapis.com, gmail.googleapis.com, www.googleapis.com and oauth2.googleapis.com to 127.0.0.1 and trust DIR/ca.crt (NODE_EXTRA_CA_CERTS).
+// DIR holds srv.key/srv.crt (cert for those hosts), sheet.json (the sheet), mail.jsonl (sent mail) and requests.log.
 const DIR = process.env.GMOCK_DIR || '.';
 const LOG = DIR + '/requests.log';
 const STATE = DIR + '/sheet.json';
@@ -55,6 +55,13 @@ https.createServer({ key: fs.readFileSync(DIR + '/srv.key'), cert: fs.readFileSy
       const ranges = url.searchParams.getAll('ranges');
       return send(200, { valueRanges: ranges.map(r => ({ range: r, majorDimension: 'ROWS', values: getRange(s, r) })) });
     }
+    if ((m = url.pathname.match(/^\/gmail\/v1\/users\/([^/]+)\/messages\/send$/)) && req.method === 'POST') {
+      const raw = Buffer.from(String(parsed?.raw || ''), 'base64url').toString('utf8');
+      fs.appendFileSync(DIR + '/mail.jsonl', JSON.stringify({ user: m[1], raw }) + '\n');
+      return send(200, { id: 'mock-msg-' + Date.now(), threadId: 'mock-thread', labelIds: ['SENT'] });
+    }
+    if (url.pathname.match(/^\/gmail\/v1\/users\/[^/]+\/(labels|profile)$/) && req.method === 'GET')
+      return send(200, { labels: [], emailAddress: 'me@example.com' });
     return send(404, { error: { code: 404, message: 'mock: not implemented ' + req.method + ' ' + url.pathname } });
   });
 }).listen(443, '127.0.0.1', () => console.log('gmock up'));
